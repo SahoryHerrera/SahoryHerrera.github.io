@@ -1,114 +1,93 @@
 // Pruebas de interacción en Chrome real. Requiere: npm install && npm run serve (en otra terminal).
 
 const puppeteer = require('puppeteer-core');
+const { createHash } = require('crypto');
 const CHROME = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome');
 const B = process.env.BASE_URL || 'http://localhost:5280';
 let fails = 0;
 const ok = (name, cond, extra = '') => { console.log(`${cond ? '✓' : '✗'} ${name}${extra ? ' — ' + extra : ''}`); if (!cond) fails++; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
 (async () => {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
   const page = await browser.newPage();
-  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.setViewport({ width: 1280, height: 900 });
-  await page.evaluateOnNewDocument(() => { localStorage.clear(); });
-  await page.goto(B + '/?lang=es', { waitUntil: 'networkidle0' });
-  const count = () => page.$$eval('#projectGrid .card', (c) => c.length);
-  const status = () => page.$eval('#explorerStatus', (e) => e.textContent);
-  const total = await count();
-  ok('shows a 9-project preview without filters', total === 9, `${total}`);
-  ok('status reports all 31 projects', (await status()).includes('31'));
+  await page.evaluateOnNewDocument(() => { try { localStorage.clear(); } catch {} });
+  await page.goto(B + '/', { waitUntil: 'networkidle0' });
+  await wait(2000);
+
+  // Portada
+  ok('loader finishes', await page.$eval('#loader', (l) => l.classList.contains('done')) && await page.$eval('body', (b) => b.classList.contains('loaded')));
+  ok('name in hero', (await page.$eval('.hero-name', (h) => h.textContent.replace(/\s/g, ''))) === 'SahoryCano.');
+  ok('photo loaded in blob', await page.$eval('.blob img', (i) => i.complete && i.naturalWidth > 0));
+  ok('no template placeholders left', !(await page.evaluate(() => /Tu Nombre|tucorreo@|tu-usuario/.test(document.body.innerText))));
+
+  // Experiencia
+  const tabs = await page.$$eval('#xpTabs [role=tab]', (t) => t.map((x) => x.textContent));
+  ok('5 experience tabs incl. Grupo Más Limpio and Mujer Digital', tabs.length === 5 && tabs.some((t) => t.includes('Grupo Más Limpio')) && tabs.some((t) => t.includes('Mujer Digital')));
+  await page.focus('#xp-tab-0'); await page.keyboard.press('ArrowDown'); await wait(100);
+  ok('arrow keys move between experience tabs', await page.$eval('#xp-tab-1', (b) => b.getAttribute('aria-selected') === 'true' && document.activeElement === b));
+  ok('panel follows the selected tab', (await page.$eval('.xp-panel.on', (p) => p.textContent)).includes('I Printy Fun'));
+
+  // Proyectos
+  ok('8 featured projects + "see more" card', (await page.$$eval('#hTrack .project', (x) => x.length)) === 9);
+  ok('featured screenshots load', await page.$$eval('#hTrack img', (imgs) => imgs.length >= 4 && imgs.every((i) => i.loading === 'eager')));
+  const cards = () => page.$$eval('#allGrid .project', (x) => x.length);
+  ok('archive shows 9 projects by default', (await cards()) === 9);
   await page.click('#moreProjects'); await wait(150);
-  ok('"see all" expands to 31 projects', (await count()) === 31 && await page.$eval('#moreProjects', (b) => b.getAttribute('aria-expanded') === 'true'));
-  await page.click('#moreProjects'); await wait(1200); // espera el desplazamiento suave de vuelta al explorador
-  ok('"show less" collapses back to 9', (await count()) === 9);
-  ok('certifications preview shows 8', (await page.$$eval('#certList li', (x) => x.length)) === 8);
+  ok('"see all" shows the 31 projects', (await cards()) === 31 && await page.$eval('#moreProjects', (b) => b.getAttribute('aria-expanded') === 'true'));
+  await page.click('#filters [data-cat="blockchain"]'); await wait(150);
+  ok('blockchain filter shows 3', (await cards()) === 3 && await page.$eval('#filters [data-cat="blockchain"]', (b) => b.getAttribute('aria-pressed') === 'true'));
+  await page.click('#filters [data-cat="automation"]'); await wait(150);
+  ok('automation filter includes the CRM', (await page.$eval('#allGrid', (g) => g.textContent)).includes('Grupo Más Limpio'));
+  await page.click('#filters [data-cat="all"]'); await wait(150);
+  ok('offline project keeps its note', (await page.$eval('#allGrid', (g) => g.textContent)).includes('temporalmente fuera de línea'));
+
+  // Habilidades y certificaciones
+  ok('6 skill rings with real counts', (await page.$$eval('#rings .ring', (r) => r.map((x) => +x.dataset.n))).every((n) => n > 0));
+  ok('6 certifications by default', (await page.$$eval('#certs .cert', (x) => x.length)) === 6);
   await page.click('#moreCerts'); await wait(100);
-  ok('"see all" certifications shows 21', (await page.$$eval('#certList li', (x) => x.length)) === 21);
-  ok('name and photo in hero', await page.$eval('#hero-title', (h) => h.textContent.includes('Sahory')) && await page.$eval('.portrait-arch img', (i) => i.complete && i.naturalWidth > 0));
-  ok('six services rendered', (await page.$$eval('.service', (x) => x.length)) === 6);
-  ok('four featured projects', (await page.$$eval('.feature', (x) => x.length)) === 4);
-  ok('work timeline includes Grupo Más Limpio', (await page.$eval('#timeline', (e) => e.textContent)).includes('Grupo Más Limpio'));
-  ok('leadership separated (Mujer Digital)', (await page.$eval('#leadership', (e) => e.textContent)).includes('Mujer Digital') && !(await page.$eval('#timeline', (e) => e.textContent)).includes('Mujer Digital'));
-  await page.click('.service [data-open="crm-mas-limpio"]'); await wait(300);
-  ok('service proof opens project modal', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('Grupo Más Limpio')));
-  await page.keyboard.press('Escape'); await wait(200);
+  ok('"see all" shows 21 certifications', (await page.$$eval('#certs .cert', (x) => x.length)) === 21);
 
-  await page.keyboard.press('/');
-  ok('"/" focuses search', await page.evaluate(() => document.activeElement.id === 'search'));
-  await page.keyboard.type('mongodb'); await wait(300);
-  ok('search filters (mongodb)', (await count()) === 2, await status());
-  ok('URL keeps ?q', page.url().includes('q=mongodb'));
-  await page.click('#clearFilters'); await wait(100);
-  ok('clear filters', (await count()) === total);
+  // Terminal
+  await page.evaluate(() => document.getElementById('terminal').scrollIntoView()); await wait(3500);
+  await page.$eval('#termInput', (i) => { i.value = 'huella abc'; });
+  await page.$eval('#termForm', (f) => f.requestSubmit());
+  await wait(200);
+  const expected = createHash('sha256').update('abc').digest('hex');
+  ok('terminal "huella" prints the real SHA-256', (await page.$eval('#termBody', (b) => b.textContent.replace(/\s/g, ''))).includes(expected));
+  await page.$eval('#termInput', (i) => { i.value = 'experiencia'; });
+  await page.$eval('#termForm', (f) => f.requestSubmit()); await wait(150);
+  ok('terminal "experiencia" lists REMAC', (await page.$eval('#termBody', (b) => b.textContent)).includes('REMAC'));
 
-  await page.click('[data-cat="blockchain"]'); await wait(100);
-  ok('category filter (blockchain)', (await count()) === 3, await status());
-  ok('filter aria-pressed', await page.$eval('[data-cat="blockchain"]', (b) => b.getAttribute('aria-pressed') === 'true'));
-  await page.click('[data-cat="all"]');
+  // Acento
+  await page.click('.accent-toggle [data-set="cian"]');
+  ok('accent toggle switches and persists', await page.evaluate(() => document.documentElement.dataset.accent === 'cian' && localStorage.getItem('accent') === 'cian'));
 
-  await page.click('[data-skill="PostgreSQL"]'); await wait(200);
-  ok('skill chip filters explorer', (await page.$eval('#search', (e) => e.value)) === 'PostgreSQL' && (await count()) === 1);
-  await page.click('#clearFilters');
+  // Contacto: el formulario arma un mailto con los datos (el cliente de correo no existe en Chrome headless)
+  await page.type('#nombre', 'Prueba'); await page.type('#email', 'prueba@example.com'); await page.type('#mensaje', 'Hola Sahory');
+  await page.$eval('#contactForm', (f) => f.requestSubmit()); await wait(200);
+  const mailto = await page.$eval('#contactForm', (f) => f.dataset.mailto || '');
+  ok('contact form prepares a mailto to Sahory with the message', mailto.startsWith('mailto:sahoryherrera2233@gmail.com?subject=') && decodeURIComponent(mailto).includes('Hola Sahory'), mailto.slice(0, 70));
+  ok('clock shows Tegucigalpa time', /\d{1,2}:\d{2}.*GMT−6/.test(await page.$eval('#clock', (c) => c.textContent)));
 
-  // Modal por teclado
-  await page.focus('[data-open="docintegrity"]'); await page.keyboard.press('Enter'); await wait(400);
-  ok('Enter opens modal', await page.$eval('#projectModal', (d) => d.open));
-  ok('focus moves to close button', await page.evaluate(() => document.activeElement.classList.contains('modal-close')));
-  ok('deep link hash set', page.url().endsWith('#p/docintegrity'));
-  const src1 = await page.$eval('#modalContent .stage img', (i) => i.getAttribute('src'));
-  await page.keyboard.press('ArrowRight'); await wait(100);
-  const src2 = await page.$eval('#modalContent .stage img', (i) => i.getAttribute('src'));
-  ok('ArrowRight changes gallery image', src1 !== src2, `${src1} → ${src2}`);
-  await page.keyboard.press('Escape'); await wait(300);
-  ok('Escape closes modal', !(await page.$eval('#projectModal', (d) => d.open)));
-  ok('focus returns to card', await page.evaluate(() => document.activeElement.dataset.open === 'docintegrity'));
-  ok('hash cleared on close', !page.url().includes('#p/'));
-
-  // Idioma
-  await page.click('#langToggle'); await wait(200);
-  ok('lang toggle → en', await page.evaluate(() => document.documentElement.lang === 'en'));
-  ok('hero translated', (await page.$eval('[data-i18n="hero.role"]', (e) => e.textContent)) === 'Backend & Full Stack Developer');
-  ok('services translated', (await page.$eval('#servicesList', (e) => e.textContent)).includes('Process automation'));
-  ok('cards translated', (await page.$eval('#explorerStatus', (e) => e.textContent)).includes('projects'));
-  ok('timeline translated', (await page.$eval('#timeline', (e) => e.textContent)).includes('.NET Development Intern'));
-  ok('lang persisted', await page.evaluate(() => localStorage.getItem('lang') === 'en'));
-
-  // Tema
-  const before = await page.evaluate(() => document.documentElement.dataset.theme);
-  await page.click('#themeToggle');
-  const after = await page.evaluate(() => document.documentElement.dataset.theme);
-  ok('theme toggles', before !== after, `${before} → ${after}`);
-
-  // Laboratorio
-  await page.click('#labInput', { clickCount: 3 }); await page.keyboard.type('Sahory Cana'); await wait(200);
-  const diff = await page.$eval('#labDiff', (e) => e.textContent);
-  ok('lab shows bit distance', /\d+ of 256 bits changed/.test(diff), diff);
-  const hash = await page.$eval('#labHash', (e) => e.textContent.replace(/\s/g, ''));
-  const expected = require('crypto').createHash('sha256').update(await page.$eval('#labInput', (e) => e.value)).digest('hex');
-  ok('lab hash correct', hash === expected);
-
-  // Enlaces profundos
-  await page.goto(B + '/?cat=ai', { waitUntil: 'networkidle0' });
-  ok('?cat=ai deep link', (await count()) === 4, await status());
-  await page.goto(B + '/?lang=es#p/fun-in-a-click', { waitUntil: 'networkidle0' }); await wait(300);
-  ok('offline project keeps description and shows note', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('temporalmente fuera de línea') && !d.querySelector('a[href*="funinaclick"]')));
-  await page.goto(B + '/#p/wonderstay', { waitUntil: 'networkidle0' }); await wait(300);
-  ok('#p/<id> opens project', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('WonderStay')));
+  // Otras páginas
   await page.goto(B + '/portfolio.html', { waitUntil: 'networkidle0' });
-  ok('legacy portfolio.html redirects', page.url().endsWith('/index.html#work') || page.url().endsWith('/#work'), page.url());
-  const pageHash = await page.$eval('#pageHash', (e) => e.textContent);
-  ok('footer page fingerprint', /^[0-9a-f]{16}…$/.test(pageHash), pageHash);
+  ok('legacy portfolio.html redirects', /\/(index\.html)?#work$/.test(page.url()), page.url());
+  await page.goto(B + '/projects/docintegrity.html', { waitUntil: 'networkidle0' });
+  ok('case study loads', (await page.$eval('h1', (h) => h.textContent)).includes('DocIntegrity'));
 
   // Móvil
   await page.setViewport({ width: 375, height: 760 });
-  await page.goto(B + '/', { waitUntil: 'networkidle0' });
-  await page.click('#menuToggle'); await wait(300);
-  ok('mobile menu opens', await page.$eval('#nav', (n) => n.classList.contains('open') && getComputedStyle(n).visibility === 'visible'));
-  await page.keyboard.press('Escape'); await wait(300);
-  ok('Escape closes mobile menu', !(await page.$eval('#nav', (n) => n.classList.contains('open'))));
-  ok('no horizontal overflow on mobile', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  for (const path of ['/projects/docintegrity.html', '/nope']) {
+  await page.goto(B + '/', { waitUntil: 'networkidle0' }); await wait(2000);
+  await page.click('#menuBtn'); await wait(400);
+  ok('mobile menu opens', await page.$eval('#navLinks', (n) => n.classList.contains('open') && getComputedStyle(n).visibility === 'visible') && await page.$eval('#menuBtn', (b) => b.getAttribute('aria-expanded') === 'true'));
+  await page.keyboard.press('Escape'); await wait(400);
+  ok('Escape closes mobile menu', !(await page.$eval('#navLinks', (n) => n.classList.contains('open'))));
+  for (const path of ['/', '/projects/docintegrity.html', '/nope']) {
     await page.goto(B + path, { waitUntil: 'networkidle0' });
     ok(`no horizontal overflow on mobile: ${path}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }

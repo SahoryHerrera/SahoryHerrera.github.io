@@ -11,7 +11,8 @@ let total = 0;
     await page.setViewport({ width: 1280, height: 900 });
     await page.evaluateOnNewDocument((t, l) => { localStorage.setItem('theme', t); localStorage.setItem('lang', l); }, theme, lang);
     await page.goto((process.env.BASE_URL || 'http://localhost:5280') + path, { waitUntil: 'networkidle0' });
-    await page.evaluate(() => document.querySelectorAll('.reveal').forEach((e) => e.classList.add('in')));
+    await new Promise((r) => setTimeout(r, 2000)); // pantalla de carga
+    await page.evaluate(() => document.querySelectorAll('.reveal,.w').forEach((e) => e.classList.add('in')));
     await new Promise((r) => setTimeout(r, 800));
     await page.evaluate(axeSrc);
     const res = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] })).violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, sample: v.nodes.slice(0, 3).map(n => n.target.join(' ') + ' :: ' + (n.failureSummary || '').split('\n')[1]) })));

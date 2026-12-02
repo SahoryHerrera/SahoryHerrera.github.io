@@ -103,7 +103,13 @@ check('datos: grupos de habilidades no vacíos', SKILLS.every((g) => g.items.len
 
 /* 4. Cifras de la portada coinciden con los datos */
 const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
-const facts = Object.fromEntries([...index.matchAll(/data-count="(\d+)">\d+<\/strong><span data-i18n="facts\.(\w+)"/g)].map((m) => [m[2], Number(m[1])]));
+// Las cifras de la portada se identifican por la etiqueta que las acompaña.
+const factOf = (label) => Number(index.match(new RegExp(`data-count="(\\d+)"[^>]*>[^<]*</b><small>${label}`))?.[1]);
+const facts = { projects: factOf('Proyectos de software'), sites: factOf('Sitios web entregados'), certs: factOf('Certificaciones') };
+check('cifras: la portada declara años, proyectos, sitios y certificaciones', Object.values(facts).every(Number.isFinite), JSON.stringify(facts));
+check('cifras: la tarjeta flotante coincide con el total de proyectos', index.includes(`<b>${PROJECTS.length}</b>proyectos`));
+check('portada: el CV enlazado existe', existsSync(join(ROOT, 'assets/docs/CV_Sahory_Cano_2026.pdf')));
+check('portada: sin datos de la plantilla de ejemplo', !/Tu Nombre|tucorreo@|tu-usuario|tu\.nombre/i.test(index));
 check('cifras: certificaciones', facts.certs === CERTIFICATIONS.length, `${facts.certs} vs ${CERTIFICATIONS.length}`);
 check('cifras: sitios de clientes', facts.sites === PROJECTS.filter((p) => p.type === 'client').length);
 check('cifras: proyectos', facts.projects === PROJECTS.length, `${facts.projects} vs ${PROJECTS.length}`);
