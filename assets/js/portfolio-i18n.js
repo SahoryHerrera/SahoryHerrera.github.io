@@ -69,7 +69,7 @@ export const TEXT_EN = {
   'Integraciones': 'Integrations',
   'Documentación': 'Documentation',
   'Mejora continua': 'Continuous improvement',
-  'Sin porcentajes inventados: el número de cada anillo indica en cuántos proyectos y empleos de este portafolio usé esa tecnología.': 'No invented percentages: the number in each ring is how many projects and jobs in this portfolio used that technology.',
+  'El número de cada anillo indica en cuántos proyectos y empleos de este portafolio usé esa tecnología.': 'The number in each ring shows how many projects and jobs in this portfolio used that technology.',
   '// también trabajo con:': '// I also work with:',
   'Formación': 'Education',
   'Educación': 'Degrees',

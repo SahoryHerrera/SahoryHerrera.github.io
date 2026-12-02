@@ -15,7 +15,7 @@ Portafolio de **Sahory Skarleth Cano Herrera**, ingeniera en sistemas y desarrol
 | **Experiencia** | Pestañas accesibles con teclado: REMAC, I Printy Fun, Grupo Más Limpio, RNP y Mujer Digital (liderazgo). |
 | **Proyectos destacados** | Ocho proyectos con capturas reales en scroll horizontal. |
 | **Archivo** | Los 31 proyectos con filtros por área y «ver todos». |
-| **Habilidades** | Anillos con la cantidad real de proyectos y empleos donde se usó cada tecnología (sin porcentajes inventados). |
+| **Habilidades** | Anillos con la cantidad real de proyectos y empleos donde se usó cada tecnología. |
 | **Formación** | UNITEC, Instituto San Francisco de Asís, idiomas y 21 certificaciones. |
 | **Contacto** | El formulario prepara un correo en la aplicación del visitante (el sitio no tiene servidor). Hora local de Tegucigalpa. |
 | **Bilingüe** | Español e inglés con el botón ES/EN (o `?lang=en`). La elección se recuerda y se comparte con el caso de estudio. |
