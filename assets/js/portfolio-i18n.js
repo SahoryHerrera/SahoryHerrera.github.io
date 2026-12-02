@@ -97,7 +97,6 @@ export const TEXT_EN = {
   'Preparar correo': 'Prepare email',
   'Se abrirá tu aplicación de correo con el mensaje listo para enviar.': 'Your email app will open with the message ready to send.',
   'Trabajemos juntos ✦': 'Let’s work together ✦',
-  '· Diseñado y desarrollado con cuidado': '· Designed and built with care',
   // Atributos
   'Principal': 'Main',
   'Sahory Cano, inicio': 'Sahory Cano, home',
