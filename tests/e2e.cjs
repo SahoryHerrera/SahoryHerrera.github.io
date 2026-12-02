@@ -89,8 +89,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.keyboard.press('Escape'); await wait(300);
   ok('Escape closes mobile menu', !(await page.$eval('#nav', (n) => n.classList.contains('open'))));
   ok('no horizontal overflow on mobile', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  for (const path of ['/projects/docintegrity.html', '/nope']) {
+    await page.goto(B + path, { waitUntil: 'networkidle0' });
+    ok(`no horizontal overflow on mobile: ${path}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
 
-  ok('no JS errors', errors.length === 0, errors.join(' | '));
+  const real = errors.filter((e) => !e.includes('status of 404')); // /nope devuelve 404 a propósito
+  ok('no JS errors', real.length === 0, real.join(' | '));
   await browser.close();
   console.log(fails ? `\n${fails} failed` : '\nall passed');
   process.exit(fails ? 1 : 0);
