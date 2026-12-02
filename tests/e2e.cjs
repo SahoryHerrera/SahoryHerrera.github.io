@@ -15,7 +15,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.setViewport({ width: 1280, height: 900 });
-  await page.evaluateOnNewDocument(() => { try { localStorage.clear(); } catch {} });
+  // Limpia el almacenamiento solo en la primera carga, para poder comprobar que las preferencias se recuerdan.
+  await page.evaluateOnNewDocument(() => { try { if (!sessionStorage.getItem('e2e')) { localStorage.clear(); sessionStorage.setItem('e2e', '1'); } } catch {} });
   await page.goto(B + '/', { waitUntil: 'networkidle0' });
   await wait(2000);
 
@@ -73,6 +74,27 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const mailto = await page.$eval('#contactForm', (f) => f.dataset.mailto || '');
   ok('contact form prepares a mailto to Sahory with the message', mailto.startsWith('mailto:sahoryherrera2233@gmail.com?subject=') && decodeURIComponent(mailto).includes('Hola Sahory'), mailto.slice(0, 70));
   ok('clock shows Tegucigalpa time', /\d{1,2}:\d{2}.*GMT−6/.test(await page.$eval('#clock', (c) => c.textContent)));
+
+  // Idioma: el botón cambia a inglés, recuerda la elección y no repite la pantalla de carga
+  await page.evaluate(() => scrollTo(0, 0)); await wait(800); // la barra se oculta al bajar
+  ok('page starts in Spanish', await page.evaluate(() => document.documentElement.lang === 'es') && (await page.$eval('#langToggle', (b) => b.textContent)) === 'EN');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#langToggle')]);
+  await wait(400);
+  ok('language toggle switches to English', await page.evaluate(() => document.documentElement.lang === 'en' && localStorage.getItem('lang') === 'en') && page.url().includes('lang=en'));
+  ok('loader skipped after switching language', await page.$eval('#loader', (l) => l.classList.contains('done')));
+  ok('static text translated', (await page.$eval('.status', (s) => s.textContent)).includes('Open to backend') && (await page.$eval('#navLinks', (n) => n.textContent)).includes('Experience'));
+  ok('headings translated before animation', (await page.$eval('#experiencia .section-title', (h) => h.textContent.replace(/\s+/g, ' ').trim())) === 'Where I’ve worked');
+  ok('experience from data in English', (await page.$eval('.xp-panel.on', (p) => p.textContent)).includes('.NET Development Intern'));
+  ok('filters and cards in English', (await page.$eval('#filters', (f) => f.textContent)).includes('Automation & Integration') && (await page.$eval('#allGrid', (g) => g.textContent)).includes('Case study'));
+  ok('skill rings in English', (await page.$eval('#rings', (r) => r.textContent)).includes('projects'));
+  await page.evaluate(() => document.getElementById('terminal').scrollIntoView()); await wait(300);
+  await page.$eval('#termInput', (i) => { i.value = 'fingerprint abc'; });
+  await page.$eval('#termForm', (f) => f.requestSubmit()); await wait(200);
+  ok('English terminal command "fingerprint" works', (await page.$eval('#termBody', (b) => b.textContent.replace(/\s/g, ''))).includes(expected));
+  ok('no Spanish UI words left in English mode', !(await page.evaluate(() => /Descargar|Contáctame|Habilidades|Trayectoria|Ver proyectos|Mostrar menos|Experiencia laboral/.test(document.body.innerText))));
+  await page.evaluate(() => scrollTo(0, 0)); await wait(800);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#langToggle')]);
+  ok('toggle returns to Spanish', await page.evaluate(() => document.documentElement.lang === 'es' && localStorage.getItem('lang') === 'es'));
 
   // Otras páginas
   await page.goto(B + '/portfolio.html', { waitUntil: 'networkidle0' });

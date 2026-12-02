@@ -109,6 +109,12 @@ const facts = { projects: factOf('Proyectos de software'), sites: factOf('Sitios
 check('cifras: la portada declara años, proyectos, sitios y certificaciones', Object.values(facts).every(Number.isFinite), JSON.stringify(facts));
 check('cifras: la tarjeta flotante coincide con el total de proyectos', index.includes(`<b>${PROJECTS.length}</b>proyectos`));
 check('portada: el CV enlazado existe', existsSync(join(ROOT, 'assets/docs/CV_Sahory_Cano_2026.pdf')));
+const { TEXT_EN, HTML_EN, UI } = await import('../assets/js/portfolio-i18n.js');
+for (const key of Object.keys(TEXT_EN)) {
+  check(`i18n portada: "${key.slice(0, 40)}" existe en index.html`, index.includes(key) || index.includes(key.replace(/&/g, '&amp;')));
+}
+check('i18n portada: mismas claves de interfaz en es y en', JSON.stringify(Object.keys(UI.es).sort()) === JSON.stringify(Object.keys(UI.en).sort()));
+check('i18n portada: hay traducciones de bloques con marcado', Object.keys(HTML_EN).length >= 10);
 check('portada: sin datos de la plantilla de ejemplo', !/Tu Nombre|tucorreo@|tu-usuario|tu\.nombre/i.test(index));
 check('cifras: certificaciones', facts.certs === CERTIFICATIONS.length, `${facts.certs} vs ${CERTIFICATIONS.length}`);
 check('cifras: sitios de clientes', facts.sites === PROJECTS.filter((p) => p.type === 'client').length);
