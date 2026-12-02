@@ -52,7 +52,7 @@ export function initChrome() {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     store.set('theme', next);
-    $('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b0f14' : '#f4f2ec');
+    $('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#130f17' : '#faf5f1');
   });
 
   $('#langToggle')?.addEventListener('click', () => setLang(lang() === 'es' ? 'en' : 'es'));

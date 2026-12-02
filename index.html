@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sahory Cano — Backend &amp; Full Stack Developer</title>
-  <meta name="description" content="Portafolio de Sahory Cano Herrera, ingeniera en sistemas y desarrolladora backend y full stack (.NET, C#, API REST, SQL, React). Proyectos con IA, blockchain y verificación documental.">
+  <meta name="description" content="Sahory Cano Herrera, ingeniera en sistemas y desarrolladora backend y full stack. C#, .NET, API REST, SQL y React, con experiencia en automatización de procesos, inteligencia artificial, integración de sistemas y análisis de datos.">
   <meta name="author" content="Sahory Skarleth Cano Herrera">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#130f17">
   <link rel="canonical" href="https://sahoryherrera.github.io/">
   <link rel="alternate" hreflang="es" href="https://sahoryherrera.github.io/?lang=es">
   <link rel="alternate" hreflang="en" href="https://sahoryherrera.github.io/?lang=en">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:title" content="Sahory Cano — Backend & Full Stack Developer">
-  <meta property="og:description" content="C#, .NET, API REST, SQL y React. Software verificable con IA y blockchain.">
+  <meta property="og:description" content="Tecnología que conecta, automatiza y deja huella. Backend, full stack, IA, automatización, integración y datos.">
   <meta property="og:url" content="https://sahoryherrera.github.io/">
   <meta property="og:image" content="https://sahoryherrera.github.io/assets/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,6 +28,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preload" as="image" href="assets/img/profile.webp">
   <link rel="modulepreload" href="assets/js/app.js">
   <link rel="modulepreload" href="assets/js/fingerprint.js">
   <link rel="modulepreload" href="assets/js/i18n.js">
@@ -53,11 +54,12 @@
     "@type": "Person",
     "name": "Sahory Skarleth Cano Herrera",
     "jobTitle": "Backend & Full Stack Developer",
+    "image": "https://sahoryherrera.github.io/assets/img/profile.webp",
     "url": "https://sahoryherrera.github.io/",
     "address": { "@type": "PostalAddress", "addressLocality": "Tegucigalpa", "addressCountry": "HN" },
     "alumniOf": "UNITEC",
     "sameAs": ["https://github.com/SahoryHerrera", "https://www.linkedin.com/in/sahory-skarleth-cano-herrera-593a302b0"],
-    "knowsAbout": ["C#", ".NET", "ASP.NET Core", "REST APIs", "SQL Server", "PostgreSQL", "React", "Blockchain", "Generative AI"]
+    "knowsAbout": ["C#", ".NET", "ASP.NET Core", "REST APIs", "SQL Server", "PostgreSQL", "React", "Process automation", "Applied AI", "Systems integration", "Data analysis"]
   }
   </script>
 </head>
@@ -67,16 +69,16 @@
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Sahory Cano, inicio">
-        <span class="brand-glyph" data-glyph="Sahory Skarleth Cano Herrera"></span>
-        <span class="brand-name">sahory<span class="brand-dot">.</span>cano</span>
+        <img class="brand-photo" src="assets/img/profile-sm.webp" width="34" height="34" alt="">
+        <span class="brand-name">Sahory <em>Cano</em></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#services" data-i18n="nav.services">Qué hago</a>
         <a href="#work" data-i18n="nav.work">Proyectos</a>
-        <a href="#case" data-i18n="nav.case">Caso de estudio</a>
         <a href="#experience" data-i18n="nav.experience">Experiencia</a>
-        <a href="#stack" data-i18n="nav.stack">Stack</a>
         <a href="#education" data-i18n="nav.education">Formación</a>
+        <a href="#signature" data-i18n="nav.signature">Mi huella</a>
         <a href="#contact" data-i18n="nav.contact">Contacto</a>
       </nav>
 
@@ -96,96 +98,78 @@
   </header>
 
   <main id="main">
-    <!-- ═════════ HERO ═════════ -->
+    <!-- ═════════ HERO: nombre y fotografía ═════════ -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Backend &amp; Full Stack · C# / .NET · Tegucigalpa, HN</span></p>
-        <h1 id="hero-title" class="display">
-          <span data-i18n="hero.title1">Construyo software</span>
-          <em data-i18n="hero.title2">que se puede verificar.</em>
-        </h1>
-        <p class="lead" data-i18n="hero.lead">Soy Sahory Cano, ingeniera en sistemas computacionales. Diseño API REST, modelos de datos y aplicaciones full stack con C#, .NET, SQL y React, y los respaldo con pruebas. Mi proyecto más reciente registra documentos en blockchain y usa IA local sin dejar que la IA decida lo que debe decidir la criptografía.</p>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Ingeniera en Sistemas Computacionales · Tegucigalpa, Honduras</span></p>
+        <h1 id="hero-title" class="name">Sahory <em>Cano</em></h1>
+        <p class="role" data-i18n="hero.role">Desarrolladora Backend &amp; Full Stack</p>
+        <p class="slogan" data-i18n-html="hero.slogan">Tecnología que conecta, automatiza y <em>deja huella</em>.</p>
+        <p class="lead" data-i18n="hero.lead">Diseño y construyo software de extremo a extremo: API y bases de datos con C#, .NET y SQL, interfaces con React, procesos automatizados, integraciones entre sistemas e inteligencia artificial aplicada con criterio. Cada proyecto lo respaldo con pruebas.</p>
+        <ul class="pills" aria-label="Competencias">
+          <li data-i18n="pill.backend">Backend</li>
+          <li data-i18n="pill.fullstack">Full stack</li>
+          <li data-i18n="pill.automation">Automatización</li>
+          <li data-i18n="pill.ai">IA aplicada</li>
+          <li data-i18n="pill.integration">Integración</li>
+          <li data-i18n="pill.data">Datos</li>
+        </ul>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">Ver proyectos</a>
           <a class="btn btn-ghost" href="assets/docs/CV_Sahory_Cano_2026.pdf" download data-i18n="hero.cta2">Descargar CV</a>
-          <a class="btn btn-link" href="https://github.com/SahoryHerrera" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-link" href="https://www.linkedin.com/in/sahory-skarleth-cano-herrera-593a302b0" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
-        <dl class="hero-meta">
-          <div class="who"><dt><img class="avatar" src="assets/img/profile.webp" width="48" height="48" alt="Foto de Sahory Cano" data-i18n-alt="hero.photo"><span>Sahory Cano</span></dt><dd data-i18n="hero.role">Ingeniera en Sistemas · UNITEC</dd></div>
-          <div><dt data-i18n="hero.m1k">Ahora</dt><dd data-i18n="hero.m1v">Abierta a roles backend / full stack</dd></div>
-          <div><dt data-i18n="hero.m2k">Idiomas</dt><dd data-i18n="hero.m2v">Español nativo · Inglés C1</dd></div>
-        </dl>
       </div>
 
-      <figure class="lab" aria-labelledby="lab-title">
-        <div class="lab-head">
-          <span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span id="lab-title" class="mono" data-i18n="lab.title">huella.sha256</span>
+      <figure class="portrait">
+        <div class="portrait-stage">
+          <div class="portrait-halo" aria-hidden="true" data-glyph="Sahory Skarleth Cano Herrera"></div>
+          <div class="portrait-arch">
+            <img src="assets/img/profile.webp" width="500" height="500" alt="Fotografía de Sahory Cano" data-i18n-alt="hero.photo" fetchpriority="high">
+          </div>
         </div>
-        <div class="lab-glyph" id="labGlyph" aria-hidden="true"></div>
-        <label class="lab-label" for="labInput" data-i18n="lab.label">Escribe algo y observa su huella</label>
-        <input class="lab-input" id="labInput" type="text" value="Sahory Cano" autocomplete="off" spellcheck="false" maxlength="120">
-        <output class="lab-hash mono" id="labHash" for="labInput"></output>
-        <div class="lab-diff" aria-live="polite">
-          <div class="lab-meter" aria-hidden="true"><span id="labMeter"></span></div>
-          <p id="labDiff" class="mono">—</p>
-        </div>
-        <figcaption class="lab-note" data-i18n="lab.note">Cambia una sola letra: cerca de la mitad de los 256 bits cambia. Así detecta DocIntegrity cualquier alteración en un documento.</figcaption>
+        <figcaption>
+          <span class="portrait-chip"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.available">Abierta a roles backend y full stack</span></span>
+          <span class="portrait-sig mono" id="portraitSig" title="SHA-256">sha256("Sahory Cano")</span>
+        </figcaption>
       </figure>
     </section>
 
-    <!-- ═════════ NÚMEROS ═════════ -->
+    <!-- ═════════ DATOS ═════════ -->
     <section class="wrap facts" aria-label="Datos clave">
       <ul class="facts-list">
-        <li><strong data-count="215">215</strong><span data-i18n="facts.tests">pruebas xUnit en DocIntegrity</span></li>
-        <li><strong data-count="12">12</strong><span data-i18n="facts.endpoints">endpoints REST documentados</span></li>
+        <li><strong data-count="5">5+</strong><span data-i18n="facts.years">años de experiencia en tecnología</span></li>
+        <li><strong data-count="31">31</strong><span data-i18n="facts.projects">proyectos de software, web y datos</span></li>
         <li><strong data-count="17">17</strong><span data-i18n="facts.sites">sitios web entregados a clientes</span></li>
         <li><strong data-count="21">21</strong><span data-i18n="facts.certs">certificaciones (Cisco, INSEAD, DeepLearning.AI)</span></li>
       </ul>
     </section>
 
-    <!-- ═════════ CASO DESTACADO ═════════ -->
-    <section class="section wrap" id="case" aria-labelledby="case-title">
+    <!-- ═════════ QUÉ HAGO ═════════ -->
+    <section class="section wrap" id="services" aria-labelledby="services-title">
       <header class="section-head">
-        <p class="kicker mono">01 — <span data-i18n="case.kicker">Caso de estudio</span></p>
-        <h2 id="case-title" class="h2">DocIntegrity <em>(Huella)</em></h2>
-        <p class="section-lead" data-i18n="case.lead">Proyecto de graduación: una plataforma para demostrar que un documento sigue siendo el que se registró. La criptografía decide la integridad; la IA solo describe y explica.</p>
+        <p class="kicker mono">01 — <span data-i18n="services.kicker">Qué hago</span></p>
+        <h2 id="services-title" class="h2" data-i18n-html="services.title">Seis formas de <em>resolver problemas</em> con software</h2>
+        <p class="section-lead" data-i18n="services.lead">Cada competencia está respaldada por proyectos reales. Haz clic en uno para ver sus detalles.</p>
       </header>
-
-      <div class="case-grid">
-        <figure class="case-shot browser">
-          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">localhost:5173/#/panel</span></div>
-          <picture>
-            <img src="assets/img/docintegrity/panel.webp" width="1440" height="900" loading="lazy" decoding="async"
-                 alt="Panel de DocIntegrity con documentos registrados, huellas visuales y transacciones guardadas" data-i18n-alt="case.shotAlt">
-          </picture>
-          <figcaption data-i18n="case.shotCap">Interfaz real del proyecto ejecutada localmente con datos de demostración.</figcaption>
-        </figure>
-
-        <div class="case-body">
-          <ol class="flow" aria-label="Flujo de registro">
-            <li><span class="flow-n mono">01</span><div><h3 data-i18n="case.f1t">Huella</h3><p data-i18n="case.f1">El backend valida el PDF y calcula su SHA-256.</p></div></li>
-            <li><span class="flow-n mono">02</span><div><h3 data-i18n="case.f2t">Evidencia</h3><p data-i18n="case.f2">Guarda la huella en PostgreSQL y la registra en un contrato Solidity vía Nethereum.</p></div></li>
-            <li><span class="flow-n mono">03</span><div><h3 data-i18n="case.f3t">Análisis</h3><p data-i18n="case.f3">Un modelo local (Ollama) clasifica el documento; su salida JSON se valida antes de guardarse.</p></div></li>
-            <li><span class="flow-n mono">04</span><div><h3 data-i18n="case.f4t">Verificación</h3><p data-i18n="case.f4">Compara huellas, consulta la cadena activa y muestra un veredicto que no depende de la IA.</p></div></li>
-          </ol>
-          <ul class="chips" aria-label="Tecnologías">
-            <li>ASP.NET Core 10</li><li>PostgreSQL</li><li>EF Core</li><li>React 19</li><li>Ollama</li><li>Solidity</li><li>Hardhat</li><li>xUnit</li>
-          </ul>
-          <div class="case-cta">
-            <a class="btn btn-primary" href="projects/docintegrity.html" data-i18n="case.cta">Leer el caso completo</a>
-            <a class="btn btn-ghost" href="https://github.com/SahoryHerrera/DocIntegrity" target="_blank" rel="noopener" data-i18n="case.repo">Código en GitHub ↗</a>
-          </div>
-        </div>
-      </div>
+      <ol class="services" id="servicesList"></ol>
     </section>
 
-    <!-- ═════════ EXPLORADOR DE PROYECTOS ═════════ -->
+    <!-- ═════════ DESTACADOS ═════════ -->
+    <section class="section wrap" id="featured" aria-labelledby="featured-title">
+      <header class="section-head">
+        <p class="kicker mono">02 — <span data-i18n="featured.kicker">Proyectos destacados</span></p>
+        <h2 id="featured-title" class="h2" data-i18n-html="featured.title">Trabajo <em>seleccionado</em></h2>
+      </header>
+      <ul class="featured" id="featuredGrid"></ul>
+    </section>
+
+    <!-- ═════════ EXPLORADOR ═════════ -->
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <header class="section-head">
-        <p class="kicker mono">02 — <span data-i18n="work.kicker">Proyectos</span></p>
+        <p class="kicker mono">03 — <span data-i18n="work.kicker">Todos los proyectos</span></p>
         <h2 id="work-title" class="h2" data-i18n-html="work.title">Explorador de <em>proyectos</em></h2>
-        <p class="section-lead" data-i18n="work.lead">Software propio, proyectos académicos y sitios para clientes. Filtra por área o busca una tecnología; cada proyecto tiene su propia huella generada a partir de su nombre.</p>
+        <p class="section-lead" data-i18n="work.lead">Experiencia laboral, software propio, proyectos académicos y sitios para clientes. Filtra por área o busca una tecnología.</p>
       </header>
 
       <div class="explorer-controls">
@@ -193,7 +177,7 @@
         <div class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <label class="sr-only" for="search" data-i18n="work.searchLabel">Buscar proyectos</label>
-          <input id="search" type="search" placeholder="C#, React, MongoDB…" autocomplete="off">
+          <input id="search" type="search" placeholder="C#, React, Power BI…" autocomplete="off">
           <kbd class="mono" aria-hidden="true">/</kbd>
         </div>
       </div>
@@ -205,16 +189,19 @@
     <!-- ═════════ EXPERIENCIA ═════════ -->
     <section class="section wrap" id="experience" aria-labelledby="exp-title">
       <header class="section-head">
-        <p class="kicker mono">03 — <span data-i18n="exp.kicker">Experiencia</span></p>
+        <p class="kicker mono">04 — <span data-i18n="exp.kicker">Experiencia</span></p>
         <h2 id="exp-title" class="h2" data-i18n-html="exp.title">Dónde he <em>trabajado</em></h2>
       </header>
+      <h3 class="group-title mono" data-i18n="exp.work">Experiencia laboral</h3>
       <ol class="timeline" id="timeline"></ol>
+      <h3 class="group-title mono" data-i18n="exp.leadership">Liderazgo y voluntariado</h3>
+      <ol class="timeline" id="leadership"></ol>
     </section>
 
     <!-- ═════════ STACK ═════════ -->
     <section class="section wrap" id="stack" aria-labelledby="stack-title">
       <header class="section-head">
-        <p class="kicker mono">04 — Stack</p>
+        <p class="kicker mono">05 — Stack</p>
         <h2 id="stack-title" class="h2" data-i18n-html="stack.title">Herramientas que <em>uso</em></h2>
         <p class="section-lead" data-i18n="stack.lead">Sin barras de porcentaje: cada tecnología enlaza con los proyectos donde la apliqué. Haz clic en una para filtrar el explorador.</p>
       </header>
@@ -224,7 +211,7 @@
     <!-- ═════════ FORMACIÓN ═════════ -->
     <section class="section wrap" id="education" aria-labelledby="edu-title">
       <header class="section-head">
-        <p class="kicker mono">05 — <span data-i18n="edu.kicker">Formación</span></p>
+        <p class="kicker mono">06 — <span data-i18n="edu.kicker">Formación</span></p>
         <h2 id="edu-title" class="h2" data-i18n-html="edu.title">Formación y <em>certificaciones</em></h2>
       </header>
       <div class="edu-grid">
@@ -242,21 +229,52 @@
       </div>
     </section>
 
+    <!-- ═════════ MI HUELLA ═════════ -->
+    <section class="section wrap signature" id="signature" aria-labelledby="sig-title">
+      <div class="signature-copy">
+        <p class="kicker mono">07 — <span data-i18n="sig.kicker">Mi huella</span></p>
+        <h2 id="sig-title" class="h2" data-i18n-html="sig.title">Una firma hecha de <em>256 bits</em></h2>
+        <p class="section-lead" data-i18n="sig.p1">El símbolo que acompaña mi nombre no es decorativo: es la huella SHA-256 de “Sahory Skarleth Cano Herrera”, dibujada como ocho anillos de 32 segmentos. Cada proyecto de este portafolio tiene la suya.</p>
+        <p class="section-lead" data-i18n="sig.p2">Nació de DocIntegrity, mi proyecto de graduación, y resume cómo trabajo: soluciones únicas, trazables y fáciles de verificar. Pruébalo: cambia una sola letra y mira cuánto cambia la huella.</p>
+        <a class="btn btn-ghost" href="projects/docintegrity.html" data-i18n="sig.cta">Conocer DocIntegrity →</a>
+      </div>
+
+      <figure class="lab" aria-labelledby="lab-title">
+        <div class="lab-head">
+          <span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="lab-title" class="mono" data-i18n="lab.title">huella.sha256</span>
+        </div>
+        <div class="lab-glyph" id="labGlyph" aria-hidden="true"></div>
+        <label class="lab-label" for="labInput" data-i18n="lab.label">Escribe algo y observa su huella</label>
+        <input class="lab-input" id="labInput" type="text" value="Sahory Cano" autocomplete="off" spellcheck="false" maxlength="120">
+        <output class="lab-hash mono" id="labHash" for="labInput"></output>
+        <div class="lab-diff" aria-live="polite">
+          <div class="lab-meter" aria-hidden="true"><span id="labMeter"></span></div>
+          <p id="labDiff" class="mono">—</p>
+        </div>
+      </figure>
+    </section>
+
     <!-- ═════════ CONTACTO ═════════ -->
     <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
-      <p class="kicker mono">06 — <span data-i18n="contact.kicker">Contacto</span></p>
-      <h2 id="contact-title" class="display contact-title" data-i18n-html="contact.title">¿Construimos algo <em>confiable</em>?</h2>
-      <p class="section-lead" data-i18n="contact.lead">Busco unirme a un equipo donde pueda aportar en backend, API y datos, y seguir aprendiendo. Respondo en español o en inglés.</p>
-      <div class="contact-mail">
-        <a class="mail-link" href="mailto:sahoryherrera2233@gmail.com">sahoryherrera2233@gmail.com</a>
-        <button class="btn btn-ghost btn-sm" id="copyEmail" type="button" data-i18n="contact.copy">Copiar</button>
+      <div class="contact-card">
+        <img class="contact-photo" src="assets/img/profile.webp" width="160" height="160" loading="lazy" alt="">
+        <div>
+          <p class="kicker mono">08 — <span data-i18n="contact.kicker">Contacto</span></p>
+          <h2 id="contact-title" class="display contact-title" data-i18n-html="contact.title">¿Construimos algo <em>juntos</em>?</h2>
+          <p class="section-lead" data-i18n="contact.lead">Busco unirme a un equipo donde pueda aportar en backend, integración, automatización y datos, y seguir creciendo. Respondo en español o en inglés.</p>
+          <div class="contact-mail">
+            <a class="mail-link" href="mailto:sahoryherrera2233@gmail.com">sahoryherrera2233@gmail.com</a>
+            <button class="btn btn-ghost btn-sm" id="copyEmail" type="button" data-i18n="contact.copy">Copiar</button>
+          </div>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/sahory-skarleth-cano-herrera-593a302b0" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/SahoryHerrera" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="tel:+50497088277">+504 9708-8277</a></li>
+            <li><a href="assets/docs/CV_Sahory_Cano_2026.pdf" download data-i18n="contact.cv">CV en PDF ↓</a></li>
+          </ul>
+        </div>
       </div>
-      <ul class="contact-links">
-        <li><a href="https://www.linkedin.com/in/sahory-skarleth-cano-herrera-593a302b0" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="https://github.com/SahoryHerrera" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="tel:+50497088277">+504 9708-8277</a></li>
-        <li><a href="assets/docs/CV_Sahory_Cano_2026.pdf" download data-i18n="contact.cv">CV en PDF ↓</a></li>
-      </ul>
     </section>
   </main>
 
@@ -266,7 +284,7 @@
       <p class="mono footer-hash" title="SHA-256 del HTML de esta página">
         <span data-i18n="footer.hash">huella de esta página</span> · <span id="pageHash">…</span>
       </p>
-      <p data-i18n="footer.built">HTML, CSS y JavaScript sin frameworks · Alojado en GitHub Pages</p>
+      <p data-i18n="footer.built">Diseñado y desarrollado por Sahory Cano · HTML, CSS y JavaScript</p>
     </div>
   </footer>
 

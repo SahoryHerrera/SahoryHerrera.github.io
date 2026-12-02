@@ -5,7 +5,7 @@
 import { sha256Bytes, toHex, glyphSVG, bitDistance, escapeHTML as esc } from './fingerprint.js';
 import { t, pick, lang, applyStatic, onLangChange } from './i18n.js';
 import { $, $$, prefersReducedMotion, glyphFor, initChrome } from './chrome.js';
-import { PROJECTS, CATEGORIES, EXPERIENCE, SKILLS, SKILL_EN, EDUCATION, CERTIFICATIONS } from './data.js';
+import { PROJECTS, CATEGORIES, EXPERIENCE, SKILLS, SKILL_EN, EDUCATION, CERTIFICATIONS, SERVICES, FEATURED } from './data.js';
 
 const titleOf = (p) => pick(p.title);
 const skillLabel = (s) => (lang() === 'en' ? SKILL_EN[s] ?? s : s);
@@ -136,9 +136,9 @@ function initExplorer() {
   let timer;
   search?.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => setFilter({ q: search.value }), 120); });
   $('#explorerStatus')?.addEventListener('click', (e) => { if (e.target.id === 'clearFilters') setFilter({ cat: 'all', q: '' }); });
-  $('#projectGrid')?.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-open]');
-    if (b) openProject(b.dataset.open, b);
+    if (b && !b.closest('dialog')) openProject(b.dataset.open, b);
   });
 
   document.addEventListener('keydown', (e) => {
@@ -179,6 +179,7 @@ function modalHTML(p) {
       <div><p class="tag">${esc(t(`work.type.${p.type}`))} · ${esc(tags)}${p.year ? ` · ${p.year}` : ''}</p>
       <h2 id="modalTitle">${esc(title)}</h2></div>
       <p>${esc(pick(p.summary))}</p>
+      ${p.note ? `<p class="note">${esc(pick(p.note))}</p>` : ''}
       ${hl ? `<div><h3>${esc(t('modal.highlights'))}</h3><ul class="points">${hl.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>` : ''}
       <div><h3>${esc(t('modal.stack'))}</h3><ul class="chips">${p.stack.map((s) => `<li>${esc(skillLabel(s))}</li>`).join('')}</ul></div>
       ${actions ? `<div class="modal-actions">${actions}</div>` : ''}
@@ -242,9 +243,14 @@ function initModal() {
 
 /* ───────────── Experiencia ───────────── */
 function renderTimeline() {
-  const el = $('#timeline');
-  if (!el) return;
-  el.innerHTML = EXPERIENCE.map((j) => `<li class="job reveal">
+  for (const [id, kind] of [['#timeline', 'work'], ['#leadership', 'leadership']]) {
+    const el = $(id);
+    if (el) el.innerHTML = jobsHTML(EXPERIENCE.filter((j) => j.kind === kind));
+  }
+}
+
+function jobsHTML(list) {
+  return list.map((j) => `<li class="job reveal">
     <p class="job-when">${esc(pick(j.period))}</p>
     <div>
       <h3>${esc(pick(j.role))} <span>· ${esc(pick(j.org))}</span></h3>
@@ -252,6 +258,53 @@ function renderTimeline() {
       <ul class="chips">${j.tags.map((x) => `<li>${esc(skillLabel(x))}</li>`).join('')}</ul>
     </div>
   </li>`).join('');
+}
+
+/* ───────────── Competencias y destacados ───────────── */
+const byId = (id) => PROJECTS.find((p) => p.id === id);
+
+function renderServices() {
+  const el = $('#servicesList');
+  if (!el) return;
+  el.innerHTML = SERVICES.map((sv, i) => {
+    const c = sv[lang()];
+    const proof = sv.proof.map(byId).filter(Boolean)
+      .map((p) => `<li><button type="button" class="proof" data-open="${p.id}"><span class="proof-g">${glyphFor(p.id)}</span>${esc(titleOf(p))}</button></li>`).join('');
+    return `<li class="service reveal">
+      <span class="service-n mono">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${esc(c.t)}</h3>
+      <p>${esc(c.d)}</p>
+      <p class="proof-label mono">${esc(t('services.proof'))}</p>
+      <ul class="proof-list">${proof}</ul>
+    </li>`;
+  }).join('');
+}
+
+function renderFeatured() {
+  const el = $('#featuredGrid');
+  if (!el) return;
+  el.innerHTML = FEATURED.map(byId).filter(Boolean).map((p, i) => {
+    const media = p.images?.length
+      ? `<img src="${img(p.images[0], i === 0 ? '' : '-sm')}" alt="" loading="lazy" decoding="async">`
+      : `<div class="glyph-art">${glyphFor(p.id)}</div>`;
+    const metric = p.metric ? `<span class="card-metric"><b>${esc(p.metric.value)}</b>${esc(pick(p.metric))}</span>` : '';
+    return `<li class="feature reveal" data-i="${i}">
+      <div class="feature-media">${media}</div>
+      <div class="feature-body">
+        <p class="tag mono">${esc(p.cats.map((c) => pick(CATEGORIES.find((x) => x.id === c))).join(' · '))}</p>
+        <h3>${esc(titleOf(p))}</h3>
+        <p>${esc(pick(p.tagline))}</p>
+        ${metric}
+        <ul class="chips">${p.stack.slice(0, 4).map((x) => `<li>${esc(skillLabel(x))}</li>`).join('')}</ul>
+      </div>
+      <button class="card-btn" type="button" data-open="${p.id}"><span class="sr-only">${esc(t('work.open'))}: ${esc(titleOf(p))}</span></button>
+    </li>`;
+  }).join('');
+}
+
+function renderPortraitSig() {
+  const el = $('#portraitSig');
+  if (el) el.textContent = `sha256("Sahory Cano") · ${toHex(sha256Bytes('Sahory Cano')).slice(0, 12)}…`;
 }
 
 /* ───────────── Stack ───────────── */
@@ -371,13 +424,15 @@ function observeReveals() {
 
 /* ───────────── Arranque ───────────── */
 function renderLocalized() {
+  renderServices();
+  renderFeatured();
   renderFilters();
   renderGrid();
   renderTimeline();
   renderStack();
   renderEducation();
   if (modalState.id) renderModal();
-  $$('.job, .stack-group, .degree').forEach((el) => el.classList.add('in'));
+  $$('.job, .stack-group, .degree, .service, .feature').forEach((el) => el.classList.add('in'));
 }
 
 applyStatic();
@@ -385,6 +440,9 @@ initChrome();
 initLab();
 initExplorer();
 initModal();
+renderServices();
+renderFeatured();
+renderPortraitSig();
 renderTimeline();
 initStack();
 initEducation();
