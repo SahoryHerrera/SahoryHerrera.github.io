@@ -67,6 +67,7 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
+dialog { margin: auto; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 body {
   background: var(--bg);
@@ -500,3 +501,11 @@ button.skill:hover { border-color: var(--accent); color: var(--accent); }
   .site-header, .lab, .explorer-controls, .modal, .toast, .site-footer { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- Bloques por idioma (texto largo) ---------- */
+html[lang="en"] [data-lang="es"],
+html:not([lang="en"]) [data-lang="en"] { display: none !important; }
+
+.cs-hero .lead { margin-top: 22px; }
+.hero-meta .who { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: var(--bg-2); }
