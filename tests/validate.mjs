@@ -106,7 +106,12 @@ const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const facts = Object.fromEntries([...index.matchAll(/data-count="(\d+)">\d+<\/strong><span data-i18n="facts\.(\w+)"/g)].map((m) => [m[2], Number(m[1])]));
 check('cifras: certificaciones', facts.certs === CERTIFICATIONS.length, `${facts.certs} vs ${CERTIFICATIONS.length}`);
 check('cifras: sitios de clientes', facts.sites === PROJECTS.filter((p) => p.type === 'client').length);
-check('cifras: 215 pruebas también en el caso de estudio', facts.tests === 215 && readFileSync(join(ROOT, 'projects/docintegrity.html'), 'utf8').includes('215'));
+check('cifras: proyectos', facts.projects === PROJECTS.length, `${facts.projects} vs ${PROJECTS.length}`);
+check('cifras: 215 pruebas en el caso de estudio', readFileSync(join(ROOT, 'projects/docintegrity.html'), 'utf8').includes('215 pruebas'));
+const { SERVICES, FEATURED } = await import('../assets/js/data.js');
+for (const sv of SERVICES) check(`competencia ${sv.id}: evidencia válida`, sv.proof.every((id) => ids.includes(id)) && sv.es.t && sv.en.t);
+check('destacados válidos', FEATURED.every((id) => ids.includes(id)));
+for (const j of EXPERIENCE) check(`experiencia: tipo válido`, ['work', 'leadership'].includes(j.kind));
 
 /* 5. SHA-256 y huella */
 const vectors = ['', 'abc', 'Sahory Cano', 'ñandú 🚀', 'x'.repeat(55), 'x'.repeat(56), 'x'.repeat(64), 'y'.repeat(1000)];

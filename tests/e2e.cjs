@@ -16,7 +16,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const count = () => page.$$eval('#projectGrid .card', (c) => c.length);
   const status = () => page.$eval('#explorerStatus', (e) => e.textContent);
   const total = await count();
-  ok('renders all projects', total === 30, `${total}`);
+  ok('renders all projects', total === 31, `${total}`);
+  ok('name and photo in hero', await page.$eval('#hero-title', (h) => h.textContent.includes('Sahory')) && await page.$eval('.portrait-arch img', (i) => i.complete && i.naturalWidth > 0));
+  ok('six services rendered', (await page.$$eval('.service', (x) => x.length)) === 6);
+  ok('four featured projects', (await page.$$eval('.feature', (x) => x.length)) === 4);
+  ok('work timeline includes Grupo Más Limpio', (await page.$eval('#timeline', (e) => e.textContent)).includes('Grupo Más Limpio'));
+  ok('leadership separated (Mujer Digital)', (await page.$eval('#leadership', (e) => e.textContent)).includes('Mujer Digital') && !(await page.$eval('#timeline', (e) => e.textContent)).includes('Mujer Digital'));
+  await page.click('.service [data-open="crm-mas-limpio"]'); await wait(300);
+  ok('service proof opens project modal', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('Grupo Más Limpio')));
+  await page.keyboard.press('Escape'); await wait(200);
 
   await page.keyboard.press('/');
   ok('"/" focuses search', await page.evaluate(() => document.activeElement.id === 'search'));
@@ -52,7 +60,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Idioma
   await page.click('#langToggle'); await wait(200);
   ok('lang toggle → en', await page.evaluate(() => document.documentElement.lang === 'en'));
-  ok('hero translated', (await page.$eval('[data-i18n="hero.title1"]', (e) => e.textContent)) === 'I build software');
+  ok('hero translated', (await page.$eval('[data-i18n="hero.role"]', (e) => e.textContent)) === 'Backend & Full Stack Developer');
+  ok('services translated', (await page.$eval('#servicesList', (e) => e.textContent)).includes('Process automation'));
   ok('cards translated', (await page.$eval('#explorerStatus', (e) => e.textContent)).includes('projects'));
   ok('timeline translated', (await page.$eval('#timeline', (e) => e.textContent)).includes('.NET Development Intern'));
   ok('lang persisted', await page.evaluate(() => localStorage.getItem('lang') === 'en'));
@@ -74,6 +83,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Enlaces profundos
   await page.goto(B + '/?cat=ai', { waitUntil: 'networkidle0' });
   ok('?cat=ai deep link', (await count()) === 4, await status());
+  await page.goto(B + '/?lang=es#p/fun-in-a-click', { waitUntil: 'networkidle0' }); await wait(300);
+  ok('offline project keeps description and shows note', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('temporalmente fuera de línea') && !d.querySelector('a[href*="funinaclick"]')));
   await page.goto(B + '/#p/wonderstay', { waitUntil: 'networkidle0' }); await wait(300);
   ok('#p/<id> opens project', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('WonderStay')));
   await page.goto(B + '/portfolio.html', { waitUntil: 'networkidle0' });
