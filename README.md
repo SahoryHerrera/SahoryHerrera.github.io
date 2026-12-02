@@ -4,39 +4,38 @@ Portafolio de **Sahory Skarleth Cano Herrera**, ingeniera en sistemas y desarrol
 
 🔗 https://sahoryherrera.github.io
 
-> *Tecnología que conecta, automatiza y deja huella.* La marca gira en torno a mi nombre y mi retrato; la **huella** SHA-256 (256 bits dibujados como 8 anillos de 32 segmentos, idea nacida en [DocIntegrity](https://github.com/SahoryHerrera/DocIntegrity)) es el elemento gráfico que la acompaña.
+> *Tecnología que conecta, automatiza y deja huella.* La portada usa la plantilla elegida por Sahory (fondo de partículas, cursor personalizado, terminal interactiva y proyectos con scroll horizontal), llena con su información real.
 
 ## Qué incluye
 
 | Sección | Detalle |
 | --- | --- |
-| **Portada editorial** | Nombre y retrato protagonistas, con la huella como halo; eslogan y seis competencias. |
-| **Qué hago** | Backend, full stack, automatización, IA aplicada, integración y datos, cada una con proyectos como evidencia. |
-| **Trabajo seleccionado** | Cuatro proyectos destacados de áreas distintas. |
-| **Mi huella** | Explica el símbolo y permite probar el SHA-256 en vivo (cuántos bits cambian con una letra). |
-| **Caso de estudio** | [`projects/docintegrity.html`](projects/docintegrity.html): arquitectura, flujo, IA verificable, seguridad, API y capturas reales. |
-| **Explorador de proyectos** | 31 proyectos (experiencia laboral, software, académicos y clientes) con filtros, búsqueda, enlaces profundos (`?cat=ai`, `?q=react`, `#p/docintegrity`) y galería accesible. |
-| **Stack** | Cada tecnología enlaza con los proyectos que la usan; al hacer clic filtra el explorador. |
-| **Bilingüe** | Español e inglés (`?lang=en`), recordado en el navegador. |
-| **Temas** | Oscuro y claro, según la preferencia del sistema. |
+| **Portada** | Nombre animado, fotografía, roles rotativos, CV descargable y cifras reales (años, proyectos, sitios para clientes, certificaciones). |
+| **Sobre mí + terminal** | Perfil y una terminal interactiva: `help`, `sobremi`, `stack`, `experiencia`, `contacto`, `cv` y `huella [texto]` (SHA-256 real). |
+| **Experiencia** | Pestañas accesibles con teclado: REMAC, I Printy Fun, Grupo Más Limpio, RNP y Mujer Digital (liderazgo). |
+| **Proyectos destacados** | Ocho proyectos con capturas reales en scroll horizontal. |
+| **Archivo** | Los 31 proyectos con filtros por área y «ver todos». |
+| **Habilidades** | Anillos con la cantidad real de proyectos y empleos donde se usó cada tecnología (sin porcentajes inventados). |
+| **Formación** | UNITEC, Instituto San Francisco de Asís, idiomas y 21 certificaciones. |
+| **Contacto** | El formulario prepara un correo en la aplicación del visitante (el sitio no tiene servidor). Hora local de Tegucigalpa. |
+| **Caso de estudio** | [`projects/docintegrity.html`](projects/docintegrity.html): arquitectura, flujo, IA verificable, seguridad, API y capturas. |
 
 ## Tecnología
 
-HTML, CSS y JavaScript con módulos ES nativos. **Sin frameworks ni paso de compilación**: GitHub Pages sirve el repositorio tal cual.
+HTML, CSS y JavaScript con módulos ES nativos. **Sin frameworks ni paso de compilación**: GitHub Pages sirve el repositorio tal cual. Iconos de [Devicon](https://devicon.dev/) y fuentes de Google Fonts.
 
 ```
-index.html                 Página principal
+index.html                 Portada (plantilla)
 projects/docintegrity.html Caso de estudio
-404.html                   Página de error (huella de la ruta)
+404.html                   Página de error
 about|portfolio|resume|contact.html  Redirecciones de las URL antiguas
 assets/
-  css/styles.css           Sistema de diseño (tokens, temas, componentes)
-  js/fingerprint.js        SHA-256 síncrono + generador de huellas SVG
-  js/i18n.js               Textos de la interfaz (es/en)
-  js/data.js               Proyectos, experiencia, habilidades y certificaciones
-  js/chrome.js             Tema, idioma, menú y navegación compartidos
-  js/app.js                Página principal (explorador, modal, laboratorio)
-  js/case.js               Páginas de caso de estudio
+  css/portfolio.css        Estilos de la portada (cambia colores en :root)
+  css/styles.css           Estilos del caso de estudio y la página 404
+  js/portfolio.js          Comportamiento de la portada
+  js/data.js               Proyectos, experiencia y certificaciones (fuente única)
+  js/fingerprint.js        SHA-256 síncrono + huellas SVG
+  js/i18n.js, chrome.js, case.js  Caso de estudio (bilingüe)
   img/work/                Capturas de sitios (WebP, tamaño completo y -sm)
   img/docintegrity/        Capturas reales de DocIntegrity con datos de demostración
   docs/                    CV en PDF
@@ -57,17 +56,18 @@ Sin Node, cualquier servidor estático sirve: `python -m http.server`.
 | Comando | Qué valida |
 | --- | --- |
 | `npm test` | Sin dependencias. Enlaces e imágenes locales, anclas, `alt`, `rel=noopener`, paridad de traducciones, integridad de los datos, cifras de la portada y vectores de SHA-256. También corre en GitHub Actions. |
-| `npm run test:e2e` | 46 comprobaciones en Chrome: teclado, filtros, modal y foco, galería, enlaces profundos, idioma, tema, laboratorio, redirecciones y menú móvil. |
-| `npm run test:a11y` | axe-core (WCAG 2 A/AA) en todas las páginas, ambos temas e idiomas. |
+| `npm run test:e2e` | 31 comprobaciones en Chrome: pantalla de carga, nombre y foto, pestañas de experiencia con teclado, proyectos, filtros, certificaciones, terminal (`huella` calcula el SHA-256 correcto), acento, formulario, redirecciones, menú móvil y desbordamiento en móvil. |
+| `npm run test:a11y` | axe-core (WCAG 2 A/AA) en la portada, el caso de estudio y la página 404. |
 
 Las pruebas de navegador necesitan el servidor local en marcha y Chrome instalado (`CHROME_PATH` para otra ruta).
 
-Resultados al publicar: Lighthouse móvil 97–99 en rendimiento (CLS ≈ 0 gracias a fuentes de respaldo con métricas ajustadas) y 100 en accesibilidad, buenas prácticas y SEO; 0 infracciones de axe.
+Resultados: 0 infracciones de axe. Lighthouse móvil da 100 en buenas prácticas y SEO y 97 en accesibilidad (el texto decorativo de la cinta, marcado como `aria-hidden`). El rendimiento varía entre 50 y 78 por los efectos de la plantilla (pantalla de carga, partículas y animaciones continuas).
 
 ## Cómo actualizar el contenido
 
-- **Agregar un proyecto:** añade un objeto en `PROJECTS` dentro de [`assets/js/data.js`](assets/js/data.js) con `id`, `type` (`case`, `build` o `client`), `cats`, `title`, `tagline`, `summary` (`es`/`en`), `stack`, `images` y `links`. Las imágenes van en `assets/img/` como `nombre.webp` y `nombre-sm.webp`. Sin imágenes, la tarjeta muestra la huella del proyecto.
-- **Textos de la interfaz:** [`assets/js/i18n.js`](assets/js/i18n.js). Cada clave debe existir en `es` y `en` (lo comprueba `npm test`).
+- **Agregar un proyecto:** añade un objeto en `PROJECTS` dentro de [`assets/js/data.js`](assets/js/data.js) con `id`, `type` (`case`, `build`, `work` o `client`), `cats`, `title`, `tagline`, `summary`, `stack`, `images` y `links`. Aparece automáticamente en el archivo; para destacarlo, agrega su `id` a `FEATURED` en `assets/js/portfolio.js`.
+- **Roles del encabezado y anillos de habilidades:** `ROLES` y `SKILLS` en `assets/js/portfolio.js`.
+- **Colores:** variables en `:root` de `assets/css/portfolio.css` (acento rosa o cian).
 - **Cifras de la portada:** en `index.html` (`data-count`); `npm test` verifica que coincidan con los datos.
 - **CV:** reemplaza `assets/docs/CV_Sahory_Cano_2026.pdf`.
 
