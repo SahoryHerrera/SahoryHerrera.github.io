@@ -14,9 +14,10 @@ export const LINKS = {
 export const CATEGORIES = [
   { id: 'all', es: 'Todos', en: 'All' },
   { id: 'backend', es: 'Backend & APIs', en: 'Backend & APIs' },
+  { id: 'web', es: 'Full stack & Web', en: 'Full stack & Web' },
   { id: 'ai', es: 'IA & Datos', en: 'AI & Data' },
+  { id: 'automation', es: 'Automatización & Integración', en: 'Automation & Integration' },
   { id: 'blockchain', es: 'Blockchain', en: 'Blockchain' },
-  { id: 'web', es: 'Web & E-commerce', en: 'Web & E-commerce' },
   { id: 'academic', es: 'Académicos', en: 'Academic' },
 ];
 
@@ -30,7 +31,7 @@ export const PROJECTS = [
     type: 'case',
     featured: true,
     year: 2026,
-    cats: ['backend', 'ai', 'blockchain'],
+    cats: ['backend', 'ai', 'blockchain', 'automation'],
     title: 'DocIntegrity (Huella)',
     tagline: {
       es: 'Verificación documental con SHA-256, blockchain e IA local.',
@@ -61,10 +62,27 @@ export const PROJECTS = [
     links: { repo: 'https://github.com/SahoryHerrera/DocIntegrity', case: 'projects/docintegrity.html' },
   },
   {
+    id: 'crm-mas-limpio',
+    type: 'work',
+    year: '2021–2023',
+    cats: ['backend', 'web', 'automation'],
+    title: { es: 'CRM empresarial — Grupo Más Limpio', en: 'Business CRM — Grupo Más Limpio' },
+    tagline: {
+      es: 'Sistema CRM con módulos de ventas, clientes e inventario.',
+      en: 'CRM system with sales, customer and inventory modules.',
+    },
+    summary: {
+      es: 'Desarrollo de un sistema CRM personalizado como técnica informática de Grupo Más Limpio, con módulos de ventas, clientes e inventario. Formó parte de la digitalización de procesos de la empresa y de la mejora de la atención al cliente, junto con el mantenimiento de sitios web y bases de datos.',
+      en: 'Built a custom CRM as IT technician at Grupo Más Limpio, with sales, customer and inventory modules. It was part of digitizing the company’s processes and improving customer service, alongside maintaining websites and databases.',
+    },
+    stack: ['CRM', 'Bases de datos', 'Aplicación web'],
+    links: {},
+  },
+  {
     id: 'api-solicitudes',
     type: 'build',
     year: null,
-    cats: ['backend'],
+    cats: ['backend', 'automation'],
     title: { es: 'API de gestión de solicitudes', en: 'Request management API' },
     tagline: {
       es: 'API REST por capas para el ciclo de vida de solicitudes.',
@@ -116,7 +134,7 @@ export const PROJECTS = [
     id: 'sales-forecast',
     type: 'build',
     year: null,
-    cats: ['ai'],
+    cats: ['ai', 'automation'],
     title: { es: 'Automatización de proyecciones de ventas', en: 'Automated sales forecasting' },
     tagline: {
       es: 'Pronósticos de ventas con Power BI e inteligencia artificial.',
@@ -250,13 +268,13 @@ export const PROJECTS = [
     links: { live: 'https://nisariv.github.io/WonderStay/' },
   },
   /* ---------- Sitios web para clientes ---------- */
-  client('iprintyfun', 'I Printy Fun', 'https://iprintyfun.com/', ['web'], woo, 'Agencia de diseño y marketing digital en Utah.', 'Design and digital marketing agency in Utah.'),
-  client('freezetech', 'Freezetech USA', 'https://freezetechusa.com/', ['web'], woo, 'Tienda de electrodomésticos reacondicionados con financiamiento.', 'Refurbished appliance store with financing options.'),
-  client('grupo-persa', 'Grupo Persa', 'https://grupo-persa.com/', ['web'], woo, 'Comercio electrónico de moda y artículos para eventos.', 'E-commerce for fashion and event products.'),
-  client('fun-in-a-click', 'Fun In A Click', null, ['web'], woo, 'Reservas en línea de inflables y artículos para fiestas.', 'Online booking for inflatables and party rentals.'),
-  client('vcards', 'Vcards', 'https://vcards.iprintyfun.com/', ['web'], woo, 'Tienda de tarjetas de presentación digitales de metal con NFC.', 'Store for premium metal NFC digital business cards.'),
-  client('infinity-technology', 'Infinity Technology', null, ['web'], woo, 'Tienda en línea de tecnología y accesorios.', 'Online store for technology and accessories.'),
-  { ...client('heeyde-hidalgo', 'Heeyde Hidalgo Realtor', 'https://heeydehidalgorealtor.com', ['web'], wp, 'Sitio bilingüe de bienes raíces en Nueva York y Panamá.', 'Bilingual real estate website for New York and Panama.'), images: [] },
+  client('iprintyfun', 'I Printy Fun', 'https://iprintyfun.com/', ['web', 'automation'], woo, 'Agencia de diseño y marketing digital en Utah.', 'Design and digital marketing agency in Utah.'),
+  client('freezetech', 'Freezetech USA', 'https://freezetechusa.com/', ['web', 'automation'], woo, 'Tienda de electrodomésticos reacondicionados con financiamiento.', 'Refurbished appliance store with financing options.'),
+  client('grupo-persa', 'Grupo Persa', 'https://grupo-persa.com/', ['web', 'automation'], woo, 'Comercio electrónico de moda y artículos para eventos.', 'E-commerce for fashion and event products.'),
+  { ...client('fun-in-a-click', 'Fun In A Click', null, ['web', 'automation'], woo, 'Reservas en línea de inflables y artículos para fiestas.', 'Online booking for inflatables and party rentals.'), note: { es: 'El sitio está temporalmente fuera de línea; la captura muestra el trabajo entregado.', en: 'The site is temporarily offline; the screenshot shows the delivered work.' } },
+  client('vcards', 'Vcards', 'https://vcards.iprintyfun.com/', ['web', 'automation'], woo, 'Tienda de tarjetas de presentación digitales de metal con NFC.', 'Store for premium metal NFC digital business cards.'),
+  client('infinity-technology', 'Infinity Technology', null, ['web', 'automation'], woo, 'Tienda en línea de tecnología y accesorios.', 'Online store for technology and accessories.'),
+  { ...client('heeyde-hidalgo', 'Heeyde Hidalgo Realtor', 'https://heeydehidalgorealtor.com', ['web'], wp, 'Sitio bilingüe de bienes raíces en Nueva York y Panamá.', 'Bilingual real estate website for New York and Panama.'), note: { es: 'Captura anonimizada: se ocultaron la fotografía y el teléfono de la persona que aparece en el sitio.', en: 'Anonymized screenshot: the photo and phone number of the person featured are hidden.' } },
   client('angys-cleaning', 'Angy’s Cleaning', 'https://angyscleaning.com', ['web'], wp, 'Sitio para empresa de limpieza en California.', 'Website for a California cleaning company.'),
   client('guaranteed-waterproof', 'Guaranteed Waterproofing', null, ['web'], wp, 'Sitio corporativo de impermeabilización comercial.', 'Corporate site for commercial waterproofing.'),
   client('guaranteed-xs', 'Guaranteed XS', 'https://guaranteedxs.com/', ['web'], wp, 'Sitio corporativo para empresa de protección de estructuras.', 'Corporate site for a structural protection company.'),
@@ -293,8 +311,10 @@ function client(id, title, url, cats, stack, es, en, linkKind = 'live', type = '
   };
 }
 
+/* kind: 'work' (experiencia laboral) o 'leadership' (liderazgo y voluntariado). */
 export const EXPERIENCE = [
   {
+    kind: 'work',
     org: 'REMAC',
     role: { es: 'Pasante de Desarrollo .NET', en: '.NET Development Intern' },
     period: { es: 'Jun. – Nov. 2026', en: 'Jun – Nov 2026' },
@@ -313,22 +333,47 @@ export const EXPERIENCE = [
     tags: ['C#', '.NET', 'ASP.NET', 'REST', 'SQL'],
   },
   {
+    kind: 'work',
     org: 'I Printy Fun',
-    role: { es: 'Diseñadora web y soporte técnico', en: 'Web Designer & Technical Support' },
+    role: { es: 'Diseñadora web, desarrolladora y soporte técnico', en: 'Web Designer, Developer & Technical Support' },
     period: { es: 'Mar. 2023 – Nov. 2025', en: 'Mar 2023 – Nov 2025' },
     points: {
       es: [
-        'Desarrollo de sitios responsivos y tiendas en línea con WordPress y WooCommerce; integración de PayPal y Stripe.',
-        'Diagnóstico de incidencias, mantenimiento y actualización de plataformas digitales de clientes.',
+        'Desarrollo de sitios responsivos y tiendas en línea con WordPress y WooCommerce para la agencia y sus clientes.',
+        'Creación de plugins personalizados y configuración de productos, envíos y lógica de negocio.',
+        'Integración de pasarelas de pago (PayPal, Stripe) y automatización de pedidos.',
+        'Diagnóstico de incidencias, optimización de rendimiento y mantenimiento de plataformas digitales.',
       ],
       en: [
-        'Built responsive websites and online stores with WordPress and WooCommerce; integrated PayPal and Stripe.',
-        'Incident diagnosis, maintenance and updates for clients’ digital platforms.',
+        'Built responsive websites and online stores with WordPress and WooCommerce for the agency and its clients.',
+        'Created custom plugins and configured products, shipping and business logic.',
+        'Integrated payment gateways (PayPal, Stripe) and automated order processing.',
+        'Incident diagnosis, performance tuning and maintenance of digital platforms.',
       ],
     },
-    tags: ['WordPress', 'WooCommerce', 'PayPal', 'Stripe'],
+    tags: ['WordPress', 'WooCommerce', 'PayPal', 'Stripe', 'Automatización'],
   },
   {
+    kind: 'work',
+    org: 'Grupo Más Limpio',
+    role: { es: 'Técnica informática', en: 'IT Technician' },
+    period: { es: '2021 – 2023', en: '2021 – 2023' },
+    points: {
+      es: [
+        'Desarrollo de un sistema CRM personalizado con módulos de ventas, clientes e inventario.',
+        'Digitalización de procesos de la empresa y mejora de la atención al cliente mediante soluciones web.',
+        'Soporte técnico y mantenimiento de sitios web y bases de datos.',
+      ],
+      en: [
+        'Built a custom CRM with sales, customer and inventory modules.',
+        'Digitized company processes and improved customer service through web solutions.',
+        'Technical support and maintenance of websites and databases.',
+      ],
+    },
+    tags: ['CRM', 'Bases de datos', 'Automatización', 'Soporte'],
+  },
+  {
+    kind: 'work',
     org: { es: 'Registro Nacional de las Personas', en: 'National Registry of Persons (RNP)' },
     role: { es: 'Practicante de soporte técnico', en: 'Technical Support Intern' },
     period: { es: 'Ago. – Oct. 2018', en: 'Aug – Oct 2018' },
@@ -339,12 +384,19 @@ export const EXPERIENCE = [
     tags: ['Redes', 'Soporte', 'Datos'],
   },
   {
+    kind: 'leadership',
     org: 'Mujer Digital',
-    role: { es: 'Tutora de ciberseguridad (voluntariado)', en: 'Cybersecurity Tutor (volunteer)' },
-    period: { es: 'Liderazgo', en: 'Leadership' },
+    role: { es: 'Tutora de ciberseguridad', en: 'Cybersecurity Tutor' },
+    period: { es: '2022', en: '2022' },
     points: {
-      es: ['Capacitación a mujeres en ciberseguridad, redes y gestión de vulnerabilidades.'],
-      en: ['Trained women in cybersecurity, networking and vulnerability management.'],
+      es: [
+        'Capacitación a mujeres en ciberseguridad, redes y gestión de vulnerabilidades.',
+        'Asesoría en herramientas digitales para el desarrollo profesional.',
+      ],
+      en: [
+        'Trained women in cybersecurity, networking and vulnerability management.',
+        'Advised participants on digital tools for professional growth.',
+      ],
     },
     tags: ['Ciberseguridad', 'Mentoría'],
   },
@@ -380,6 +432,9 @@ export const SKILL_EN = {
   'Datos': 'Data',
   'Ciberseguridad': 'Cybersecurity',
   'Mentoría': 'Mentoring',
+  'Automatización': 'Automation',
+  'Bases de datos': 'Databases',
+  'Aplicación web': 'Web application',
   'IA': 'AI',
 };
 
@@ -419,3 +474,45 @@ export const CERTIFICATIONS = [
   ['Innovar', 'Coursera', 2022],
   ['C++', 'Sololearn', 2021],
 ].map(([name, issuer, year]) => ({ name, issuer, year }));
+
+/* Competencias profesionales; `proof` enlaza proyectos que las demuestran. */
+export const SERVICES = [
+  {
+    id: 'backend',
+    es: { t: 'Backend y API', d: 'API REST con C#, .NET y ASP.NET Core: arquitectura por capas, validaciones, autenticación, manejo de errores y pruebas automatizadas.' },
+    en: { t: 'Backend & APIs', d: 'REST APIs with C#, .NET and ASP.NET Core: layered architecture, validation, authentication, error handling and automated tests.' },
+    proof: ['docintegrity', 'api-solicitudes', 'bugtracker'],
+  },
+  {
+    id: 'web',
+    es: { t: 'Desarrollo full stack', d: 'De la base de datos a la interfaz: React y JavaScript en el frontend, SQL y .NET en el backend, y comercio electrónico con WordPress y WooCommerce.' },
+    en: { t: 'Full-stack development', d: 'From database to interface: React and JavaScript on the front end, SQL and .NET on the back end, plus e-commerce with WordPress and WooCommerce.' },
+    proof: ['docintegrity', 'iprintyfun', 'inventario'],
+  },
+  {
+    id: 'automation',
+    es: { t: 'Automatización de procesos', d: 'Digitalización de procesos de negocio: CRM a medida, pedidos automatizados y pronósticos que reemplazan trabajo manual.' },
+    en: { t: 'Process automation', d: 'Digitizing business processes: custom CRM, automated order handling and forecasts that replace manual work.' },
+    proof: ['crm-mas-limpio', 'sales-forecast', 'iprintyfun'],
+  },
+  {
+    id: 'ai',
+    es: { t: 'Inteligencia artificial aplicada', d: 'Modelos locales con salidas JSON validadas, mitigación de prompt injection, visión por computadora y uso responsable de IA generativa.' },
+    en: { t: 'Applied AI', d: 'Local models with validated JSON output, prompt-injection mitigation, computer vision and responsible use of generative AI.' },
+    proof: ['docintegrity', 'emotion-vit', 'nft-ai'],
+  },
+  {
+    id: 'integration',
+    es: { t: 'Integración de sistemas', d: 'Conexión entre servicios: API de terceros, pasarelas de pago, inicio de sesión con Google y contratos inteligentes.' },
+    en: { t: 'Systems integration', d: 'Connecting services: third-party APIs, payment gateways, Google sign-in and smart contracts.' },
+    proof: ['docintegrity', 'freezetech', 'nfc-contracts'],
+  },
+  {
+    id: 'data',
+    es: { t: 'Análisis de datos', d: 'Consultas SQL, modelado de datos, limpieza y preparación de información, y tableros en Power BI para tomar decisiones.' },
+    en: { t: 'Data analysis', d: 'SQL queries, data modeling, data cleaning and preparation, and Power BI dashboards that support decisions.' },
+    proof: ['sales-forecast', 'emotion-vit', 'crm-mas-limpio'],
+  },
+];
+
+export const FEATURED = ['docintegrity', 'iprintyfun', 'emotion-vit', 'sales-forecast'];
