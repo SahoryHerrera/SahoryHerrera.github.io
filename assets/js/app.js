@@ -3,82 +3,13 @@
  * Sin dependencias: módulos ES nativos servidos por GitHub Pages.
  */
 import { sha256Bytes, toHex, glyphSVG, bitDistance, escapeHTML as esc } from './fingerprint.js';
-import { t, pick, lang, setLang, applyStatic, onLangChange } from './i18n.js';
+import { t, pick, lang, applyStatic, onLangChange } from './i18n.js';
+import { $, $$, prefersReducedMotion, glyphFor, initChrome } from './chrome.js';
 import { PROJECTS, CATEGORIES, EXPERIENCE, SKILLS, SKILL_EN, EDUCATION, CERTIFICATIONS } from './data.js';
-
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store = {
-  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } },
-};
-
-const glyphCache = new Map();
-function glyphFor(text, opts) {
-  const key = `${text}|${opts?.className || ''}`;
-  if (!glyphCache.has(key)) glyphCache.set(key, glyphSVG(sha256Bytes(text), opts));
-  return glyphCache.get(key);
-}
 
 const titleOf = (p) => pick(p.title);
 const skillLabel = (s) => (lang() === 'en' ? SKILL_EN[s] ?? s : s);
 const img = (path, size = '') => `assets/img/${path}${size}.webp`;
-
-/* ───────────── Tema, idioma y navegación ───────────── */
-function initChrome() {
-  $$('[data-glyph]').forEach((el) => { el.innerHTML = glyphFor(el.dataset.glyph); });
-
-  const themeBtn = $('#themeToggle');
-  themeBtn?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    store.set('theme', next);
-    $('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b0f14' : '#f4f2ec');
-  });
-
-  $('#langToggle')?.addEventListener('click', () => setLang(lang() === 'es' ? 'en' : 'es'));
-
-  const menuBtn = $('#menuToggle');
-  const nav = $('#nav');
-  const closeMenu = () => { nav?.classList.remove('open'); menuBtn?.setAttribute('aria-expanded', 'false'); menuBtn?.setAttribute('aria-label', t('ui.menu')); };
-  menuBtn?.addEventListener('click', () => {
-    const open = !nav.classList.contains('open');
-    nav.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', t(open ? 'ui.menuClose' : 'ui.menu'));
-  });
-  nav?.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-
-  const header = $('.site-header');
-  const onScroll = () => header?.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Resalta la sección visible en la navegación.
-  const links = $$('#nav a[href^="#"]');
-  const targets = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && targets.length) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${en.target.id}`)));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    targets.forEach((s) => io.observe(s));
-  }
-
-  const yearEl = $('#year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-}
-
-function updateChromeLabels() {
-  $('#langToggle [data-lang-label]') && ($('#langToggle [data-lang-label]').textContent = lang() === 'es' ? 'EN' : 'ES');
-  $('#langToggle')?.setAttribute('aria-label', t('ui.lang'));
-  $('#themeToggle')?.setAttribute('aria-label', t('ui.theme'));
-  $('#menuToggle')?.setAttribute('aria-label', t('ui.menu'));
-}
 
 /* ───────────── Laboratorio de huella ───────────── */
 function initLab() {
@@ -244,7 +175,7 @@ function modalHTML(p) {
 
   return `<div class="modal-gallery"><div class="stage">${stage}</div>${nav}</div>
     <div class="modal-info">
-      <form method="dialog"><button class="icon-btn modal-close" aria-label="${esc(t('modal.close'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      <form method="dialog"><button class="icon-btn modal-close" autofocus aria-label="${esc(t('modal.close'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
       <div><p class="tag">${esc(t(`work.type.${p.type}`))} · ${esc(tags)}${p.year ? ` · ${p.year}` : ''}</p>
       <h2 id="modalTitle">${esc(title)}</h2></div>
       <p>${esc(pick(p.summary))}</p>
@@ -440,7 +371,6 @@ function observeReveals() {
 
 /* ───────────── Arranque ───────────── */
 function renderLocalized() {
-  updateChromeLabels();
   renderFilters();
   renderGrid();
   renderTimeline();
@@ -452,7 +382,6 @@ function renderLocalized() {
 
 applyStatic();
 initChrome();
-updateChromeLabels();
 initLab();
 initExplorer();
 initModal();
