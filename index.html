@@ -24,7 +24,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="modulepreload" href="assets/js/app.js">
   <link rel="modulepreload" href="assets/js/fingerprint.js">
@@ -79,7 +81,7 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="EN — Switch to English">
           <span data-lang-label>EN</span>
         </button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema">

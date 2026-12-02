@@ -22,9 +22,10 @@ export function glyphFor(text, opts) {
 }
 
 export function updateChromeLabels() {
+  const code = lang() === 'es' ? 'EN' : 'ES';
   const label = $('#langToggle [data-lang-label]');
-  if (label) label.textContent = lang() === 'es' ? 'EN' : 'ES';
-  $('#langToggle')?.setAttribute('aria-label', t('ui.lang'));
+  if (label) label.textContent = code;
+  $('#langToggle')?.setAttribute('aria-label', `${code} — ${t('ui.lang')}`);
   $('#themeToggle')?.setAttribute('aria-label', t('ui.theme'));
   const menu = $('#menuToggle');
   menu?.setAttribute('aria-label', t(menu.getAttribute('aria-expanded') === 'true' ? 'ui.menuClose' : 'ui.menu'));
