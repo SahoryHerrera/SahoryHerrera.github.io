@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Huella no encontrada · Sahory Cano</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0f14">
+  <!-- GitHub Pages sirve este archivo en cualquier ruta: las URL deben ser absolutas. -->
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (!l) l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+      d.dataset.theme = t; d.lang = l;
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap notfound">
+    <div>
+      <div class="lab-glyph" id="glyph404" aria-hidden="true"></div>
+      <p class="kicker mono">404</p>
+      <h1 class="h2" data-lang="es">Esta huella no <em>coincide</em>.</h1>
+      <h1 class="h2" data-lang="en">This fingerprint doesn’t <em>match</em>.</h1>
+      <p class="section-lead" data-lang="es" style="margin-inline:auto">La página que buscas no existe o cambió de lugar.</p>
+      <p class="section-lead" data-lang="en" style="margin-inline:auto">The page you are looking for doesn’t exist or has moved.</p>
+      <p class="mono" id="path404" style="margin-top:16px;color:var(--muted);overflow-wrap:anywhere"></p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn btn-primary" href="/"><span data-lang="es">Volver al inicio</span><span data-lang="en">Back home</span></a>
+        <a class="btn btn-ghost" href="/#work"><span data-lang="es">Ver proyectos</span><span data-lang="en">View projects</span></a>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { sha256Bytes, glyphSVG, toHex } from '/assets/js/fingerprint.js';
+    const bytes = sha256Bytes(location.pathname);
+    document.getElementById('glyph404').innerHTML = glyphSVG(bytes);
+    document.getElementById('path404').textContent = `sha256("${location.pathname}") = ${toHex(bytes).slice(0, 24)}…`;
+  </script>
+</body>
+</html>
