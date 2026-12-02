@@ -16,7 +16,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const count = () => page.$$eval('#projectGrid .card', (c) => c.length);
   const status = () => page.$eval('#explorerStatus', (e) => e.textContent);
   const total = await count();
-  ok('renders all projects', total === 31, `${total}`);
+  ok('shows a 9-project preview without filters', total === 9, `${total}`);
+  ok('status reports all 31 projects', (await status()).includes('31'));
+  await page.click('#moreProjects'); await wait(150);
+  ok('"see all" expands to 31 projects', (await count()) === 31 && await page.$eval('#moreProjects', (b) => b.getAttribute('aria-expanded') === 'true'));
+  await page.click('#moreProjects'); await wait(1200); // espera el desplazamiento suave de vuelta al explorador
+  ok('"show less" collapses back to 9', (await count()) === 9);
+  ok('certifications preview shows 8', (await page.$$eval('#certList li', (x) => x.length)) === 8);
+  await page.click('#moreCerts'); await wait(100);
+  ok('"see all" certifications shows 21', (await page.$$eval('#certList li', (x) => x.length)) === 21);
   ok('name and photo in hero', await page.$eval('#hero-title', (h) => h.textContent.includes('Sahory')) && await page.$eval('.portrait-arch img', (i) => i.complete && i.naturalWidth > 0));
   ok('six services rendered', (await page.$$eval('.service', (x) => x.length)) === 6);
   ok('four featured projects', (await page.$$eval('.feature', (x) => x.length)) === 4);

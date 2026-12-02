@@ -1,18 +1,21 @@
 # sahoryherrera.github.io
 
-Portafolio de **Sahory Skarleth Cano Herrera**, desarrolladora backend y full stack (C#, .NET, API REST, SQL, React).
+Portafolio de **Sahory Skarleth Cano Herrera**, ingeniera en sistemas y desarrolladora backend y full stack: C#, .NET, API REST, SQL y React, con experiencia en automatización de procesos, IA aplicada, integración de sistemas y análisis de datos.
 
 🔗 https://sahoryherrera.github.io
 
-> *Construyo software que se puede verificar.* La identidad visual es una **huella**: los 256 bits del SHA-256 de un texto se dibujan como 8 anillos de 32 segmentos, la misma idea que usa [DocIntegrity](https://github.com/SahoryHerrera/DocIntegrity), mi proyecto de graduación.
+> *Tecnología que conecta, automatiza y deja huella.* La marca gira en torno a mi nombre y mi retrato; la **huella** SHA-256 (256 bits dibujados como 8 anillos de 32 segmentos, idea nacida en [DocIntegrity](https://github.com/SahoryHerrera/DocIntegrity)) es el elemento gráfico que la acompaña.
 
 ## Qué incluye
 
 | Sección | Detalle |
 | --- | --- |
-| **Laboratorio de huella** | Escribe un texto y mira su SHA-256 y su huella en vivo; muestra cuántos bits cambian (efecto avalancha). |
+| **Portada editorial** | Nombre y retrato protagonistas, con la huella como halo; eslogan y seis competencias. |
+| **Qué hago** | Backend, full stack, automatización, IA aplicada, integración y datos, cada una con proyectos como evidencia. |
+| **Trabajo seleccionado** | Cuatro proyectos destacados de áreas distintas. |
+| **Mi huella** | Explica el símbolo y permite probar el SHA-256 en vivo (cuántos bits cambian con una letra). |
 | **Caso de estudio** | [`projects/docintegrity.html`](projects/docintegrity.html): arquitectura, flujo, IA verificable, seguridad, API y capturas reales. |
-| **Explorador de proyectos** | 30 proyectos con filtros, búsqueda, enlaces profundos (`?cat=ai`, `?q=react`, `#p/docintegrity`) y galería accesible. |
+| **Explorador de proyectos** | 31 proyectos (experiencia laboral, software, académicos y clientes) con filtros, búsqueda, enlaces profundos (`?cat=ai`, `?q=react`, `#p/docintegrity`) y galería accesible. |
 | **Stack** | Cada tecnología enlaza con los proyectos que la usan; al hacer clic filtra el explorador. |
 | **Bilingüe** | Español e inglés (`?lang=en`), recordado en el navegador. |
 | **Temas** | Oscuro y claro, según la preferencia del sistema. |
@@ -54,12 +57,12 @@ Sin Node, cualquier servidor estático sirve: `python -m http.server`.
 | Comando | Qué valida |
 | --- | --- |
 | `npm test` | Sin dependencias. Enlaces e imágenes locales, anclas, `alt`, `rel=noopener`, paridad de traducciones, integridad de los datos, cifras de la portada y vectores de SHA-256. También corre en GitHub Actions. |
-| `npm run test:e2e` | 31 comprobaciones en Chrome: teclado, filtros, modal y foco, galería, enlaces profundos, idioma, tema, laboratorio, redirecciones y menú móvil. |
+| `npm run test:e2e` | 46 comprobaciones en Chrome: teclado, filtros, modal y foco, galería, enlaces profundos, idioma, tema, laboratorio, redirecciones y menú móvil. |
 | `npm run test:a11y` | axe-core (WCAG 2 A/AA) en todas las páginas, ambos temas e idiomas. |
 
 Las pruebas de navegador necesitan el servidor local en marcha y Chrome instalado (`CHROME_PATH` para otra ruta).
 
-Resultados al publicar: Lighthouse móvil 98–99 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO; 0 infracciones de axe.
+Resultados al publicar: Lighthouse móvil 97–99 en rendimiento (CLS ≈ 0 gracias a fuentes de respaldo con métricas ajustadas) y 100 en accesibilidad, buenas prácticas y SEO; 0 infracciones de axe.
 
 ## Cómo actualizar el contenido
 
@@ -70,7 +73,7 @@ Resultados al publicar: Lighthouse móvil 98–99 en rendimiento y 100 en accesi
 
 ## Privacidad de las capturas
 
-Las capturas de DocIntegrity se tomaron de la aplicación real ejecutada localmente, con respuestas de API simuladas: usuario y documentos de demostración, sin credenciales ni datos personales. No se publican capturas de sitios de clientes que muestren datos personales de terceros.
+Las capturas de DocIntegrity se tomaron de la aplicación real ejecutada localmente, con respuestas de API simuladas: usuario y documentos de demostración, sin credenciales ni datos personales. La captura de Heeyde Hidalgo Realtor se anonimizó antes de tomarla (fotografía desenfocada y teléfonos enmascarados).
 
 ## Contacto
 
