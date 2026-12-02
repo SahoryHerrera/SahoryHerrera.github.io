@@ -8,6 +8,8 @@
 <meta name="author" content="Sahory Skarleth Cano Herrera">
 <meta name="theme-color" content="#070b16">
 <link rel="canonical" href="https://sahoryherrera.github.io/">
+<link rel="alternate" hreflang="es" href="https://sahoryherrera.github.io/?lang=es">
+<link rel="alternate" hreflang="en" href="https://sahoryherrera.github.io/?lang=en">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Sahory Cano | Desarrolladora Backend & Full Stack">
 <meta property="og:description" content="Tecnología que conecta, automatiza y deja huella. C#, .NET, API REST, SQL, React, IA y automatización.">
@@ -17,7 +19,16 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  /* Idioma antes de pintar: ?lang, preferencia guardada o idioma del navegador. */
+  (function () {
+    var d = document.documentElement, l = null;
+    d.classList.add('js');
+    try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch (e) {}
+    if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+    d.lang = l;
+  })();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Sahory Skarleth Cano Herrera","jobTitle":"Backend & Full Stack Developer","image":"https://sahoryherrera.github.io/assets/img/profile.webp","url":"https://sahoryherrera.github.io/","address":{"@type":"PostalAddress","addressLocality":"Tegucigalpa","addressCountry":"HN"},"alumniOf":"UNITEC","sameAs":["https://github.com/SahoryHerrera","https://www.linkedin.com/in/sahory-skarleth-cano-herrera-593a302b0"]}
 </script>
@@ -64,6 +75,7 @@
     <li><a href="#contacto">Contacto</a></li>
   </ul>
   <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="EN — Switch to English">EN</button>
     <div class="accent-toggle" title="Color de acento">
       <button data-set="rosa" class="on" aria-label="Acento rosa"></button>
       <button data-set="cian" aria-label="Acento cian"></button>

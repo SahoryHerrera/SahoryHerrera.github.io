@@ -139,6 +139,8 @@ section{padding:130px 0;position:relative}
 .nav-pill{position:absolute;top:0;height:100%;border-radius:999px;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.3);transition:left .6s var(--ease),width .6s var(--ease)}
 .nav-actions{display:flex;align-items:center;gap:.6rem}
 .nav-actions .btn{padding:.65rem 1.25rem;font-size:.84rem}
+.lang-toggle{height:32px;min-width:42px;padding:0 .7rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:var(--mono);font-size:.75rem;font-weight:700;cursor:pointer;transition:.25s}
+.lang-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .accent-toggle{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--border)}
 .accent-toggle button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.3s}
 .accent-toggle [data-set="rosa"]{background:#ff3d8b}

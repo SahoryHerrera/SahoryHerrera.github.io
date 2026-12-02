@@ -2,13 +2,16 @@
  * portfolio.js — comportamiento de la portada (basado en la plantilla elegida).
  * El contenido sale de data.js, la misma fuente que validan las pruebas.
  */
-import { PROJECTS, CATEGORIES, EXPERIENCE, CERTIFICATIONS, LINKS } from './data.js';
+import { PROJECTS, CATEGORIES, EXPERIENCE, CERTIFICATIONS, LINKS, SKILL_EN } from './data.js';
+import { detectLang, translateStatic, UI } from './portfolio-i18n.js';
 import { sha256 } from './fingerprint.js';
 
 /* =========================================================
    ✏️ DATOS DE LA PORTADA
    ========================================================= */
-const ROLES = ['Backend Developer', 'Full Stack Developer', 'Automatización de procesos', 'IA aplicada', 'Integración de sistemas'];
+const LANG = detectLang();
+const T = UI[LANG];
+const ROLES = T.roles;
 const FEATURED = ['docintegrity', 'iprintyfun', 'emotion-vit', 'crm-mas-limpio', 'sales-forecast', 'api-solicitudes', 'freezetech', 'wonderstay'];
 const GRADIENTS = [
   'linear-gradient(135deg,#ff3d8b,#7a2cff)', 'linear-gradient(135deg,#0ea5e9,#22d3ee)', 'linear-gradient(135deg,#f97316,#facc15)',
@@ -36,7 +39,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = (n) => String(n).padStart(2, '0');
-const es = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v.es : v);
+const tr = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v[LANG] ?? v.es : v);
+const tag = (t) => (LANG === 'en' ? SKILL_EN[t] ?? t : t);
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
 
@@ -68,6 +72,26 @@ function wordsOf(el) {
 const joinParts = (parts, fn) => parts.map((p, i) => (i && !p.glue ? ' ' : '') + fn(p, i)).join('');
 
 /* =========================================================
+   IDIOMA
+   ========================================================= */
+document.documentElement.lang = LANG;
+if (LANG === 'en') {
+  translateStatic();
+  document.title = 'Sahory Cano | Backend & Full Stack Developer';
+  document.querySelector('meta[name=description]')?.setAttribute('content', 'Portfolio of Sahory Cano Herrera, computer systems engineer and backend & full-stack developer: C#, .NET, REST APIs, SQL and React, with experience in automation, applied AI, systems integration and data.');
+}
+const langBtn = $('#langToggle');
+langBtn.textContent = T.langBtn;
+langBtn.setAttribute('aria-label', T.langLabel);
+langBtn.addEventListener('click', () => {
+  const next = LANG === 'es' ? 'en' : 'es';
+  try { localStorage.setItem('lang', next); sessionStorage.setItem('skipLoader', '1'); } catch (e) { /* sin almacenamiento */ }
+  const url = new URL(location.href); url.searchParams.set('lang', next); url.hash = '';
+  location.replace(url);
+});
+$$('.term-chips button').forEach((b, i) => { if (T.chips[i]) { b.dataset.cmd = T.chips[i]; b.textContent = T.chips[i].split(' ')[0]; } });
+
+/* =========================================================
    GENERAR CONTENIDO
    ========================================================= */
 $$('[data-split]').forEach((el) => {
@@ -79,40 +103,40 @@ mf.innerHTML = joinParts(wordsOf(mf), (p) => `<span class="wd${p.isEm ? ' key' :
 const mfWords = $$('.wd', mf);
 
 // Experiencia (laboral y liderazgo)
-const KIND = { work: 'Experiencia laboral', leadership: 'Liderazgo y voluntariado' };
+const KIND = T.kind;
 $('#xpTabs').insertAdjacentHTML('beforeend', EXPERIENCE.map((x, i) =>
-  `<button role="tab" id="xp-tab-${i}" aria-controls="xp-panel-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" class="${i ? '' : 'on'}" data-i="${i}">${esc(es(x.org))}<span class="kind">${esc(KIND[x.kind])}</span></button>`).join(''));
+  `<button role="tab" id="xp-tab-${i}" aria-controls="xp-panel-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" class="${i ? '' : 'on'}" data-i="${i}">${esc(tr(x.org))}<span class="kind">${esc(KIND[x.kind])}</span></button>`).join(''));
 $('#xpPanels').innerHTML = EXPERIENCE.map((x, i) => `
   <div class="xp-panel${i ? '' : ' on'}" role="tabpanel" id="xp-panel-${i}" aria-labelledby="xp-tab-${i}">
-    <h3>${esc(es(x.role))} <span>@ ${esc(es(x.org))}</span></h3>
-    <div class="xp-meta">${esc(es(x.period))} · ${esc(KIND[x.kind])}</div>
-    <ul>${es(x.points).map((l, j) => `<li style="--i:${j}">${esc(l)}</li>`).join('')}</ul>
-    <div class="tags">${x.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <h3>${esc(tr(x.role))} <span>@ ${esc(tr(x.org))}</span></h3>
+    <div class="xp-meta">${esc(tr(x.period))} · ${esc(KIND[x.kind])}</div>
+    <ul>${tr(x.points).map((l, j) => `<li style="--i:${j}">${esc(l)}</li>`).join('')}</ul>
+    <div class="tags">${x.tags.map((t) => `<span class="tag">${esc(tag(t))}</span>`).join('')}</div>
   </div>`).join('');
 
 // Tarjetas de proyecto
 const icoDemo = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h5v2H5v12h12v-5h2v7H3V5h2z"/></svg>';
 const icoCode = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.3 4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7 1.4-1.4zm6.6 0 4.3-4.3-4.3-4.3 1.4-1.4 5.7 5.7-5.7 5.7-1.4-1.4z"/></svg>';
 const icoCase = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h10v1.5H8V12zm0 3.5h10V17H8v-1.5zm0-7h5V10H8V8.5z"/></svg>';
-const KIND_P = { case: 'Caso de estudio', build: 'Software', work: 'Experiencia laboral', client: 'Sitio para cliente' };
-const catLabel = (p) => p.cats.map((c) => CATEGORIES.find((x) => x.id === c)?.es).filter(Boolean).join(' · ');
+const KIND_P = T.kindP;
+const catLabel = (p) => p.cats.map((c) => tr(CATEGORIES.find((x) => x.id === c))).filter(Boolean).join(' · ');
 
 function projectCard(p, i, { num = true, cls = '', lazy = true } = {}) {
-  const title = es(p.title);
+  const title = tr(p.title);
   const g = GRADIENTS[i % GRADIENTS.length];
   const links = p.links || {};
   const thumb = p.images?.length
-    ? `<img src="assets/img/${p.images[0]}-sm.webp" alt="Captura de ${esc(title)}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async" width="640" height="400">`
+    ? `<img src="assets/img/${p.images[0]}-sm.webp" alt="${esc(T.shot(title))}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async" width="640" height="400">`
     : `<div class="browser" aria-hidden="true"><div class="b-bar"><i></i><i></i><i></i><span>${esc(catLabel(p).toLowerCase())}</span></div>
-        <div class="b-body">${p.metric ? `<div class="b-metric">${esc(p.metric.value)}<small>${esc(p.metric.es)}</small></div>` : '<div class="sk w35"></div><div class="sk w60"></div><div class="sk"></div>'}
+        <div class="b-body">${p.metric ? `<div class="b-metric">${esc(p.metric.value)}<small>${esc(tr(p.metric))}</small></div>` : '<div class="sk w35"></div><div class="sk w60"></div><div class="sk"></div>'}
           <div class="b-grid" style="--g:${g}"><div></div><div></div><div></div></div></div></div>`;
   const linkHTML = [
-    links.case && `<a href="${links.case}" aria-label="Caso de estudio de ${esc(title)}">${icoCase}</a>`,
-    links.live && `<a href="${links.live}" target="_blank" rel="noopener" aria-label="Visitar ${esc(title)}">${icoDemo}</a>`,
-    links.repo && `<a href="${links.repo}" target="_blank" rel="noopener" aria-label="Código de ${esc(title)} en GitHub">${icoCode}</a>`,
+    links.case && `<a href="${links.case}" aria-label="${esc(T.caseOf(title))}">${icoCase}</a>`,
+    links.live && `<a href="${links.live}" target="_blank" rel="noopener" aria-label="${esc(T.visit(title))}">${icoDemo}</a>`,
+    links.repo && `<a href="${links.repo}" target="_blank" rel="noopener" aria-label="${esc(T.codeOf(title))}">${icoCode}</a>`,
   ].filter(Boolean).join('');
   return `
-  <article class="card project tilt ${cls}" data-cursor="${linkHTML ? 'Ver' : ''}">
+  <article class="card project tilt ${cls}" data-cursor="${linkHTML ? T.cursorSee : ''}">
     <div class="thumb" style="background:${g}">
       ${num ? `<span class="p-num" aria-hidden="true">${pad(i + 1)}</span>` : ''}
       ${thumb}
@@ -120,20 +144,20 @@ function projectCard(p, i, { num = true, cls = '', lazy = true } = {}) {
     <div class="p-body">
       <span class="p-kind">${esc(KIND_P[p.type] || '')}${p.year ? ` · ${esc(p.year)}` : ''}</span>
       <div class="p-head"><h3>${esc(title)}</h3>${linkHTML ? `<div class="p-links">${linkHTML}</div>` : ''}</div>
-      <p>${esc(es(p.tagline))}</p>
-      ${p.note ? `<p class="p-note">${esc(p.note.es)}</p>` : ''}
-      <div class="tags">${p.stack.slice(0, 4).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <p>${esc(tr(p.tagline))}</p>
+      ${p.note ? `<p class="p-note">${esc(tr(p.note))}</p>` : ''}
+      <div class="tags">${p.stack.slice(0, 4).map((t) => `<span class="tag">${esc(tag(t))}</span>`).join('')}</div>
     </div>
   </article>`;
 }
 
 const featured = FEATURED.map(byId).filter(Boolean);
 $('#hTrack').innerHTML = featured.map((p, i) => projectCard(p, i, { lazy: false })).join('') + `
-  <a href="#todos" class="card project more" data-cursor="Ver todo">
-    <span class="eyebrow">¿Quieres ver más?</span>
-    <h3>Explora los <em>${PROJECTS.length} proyectos</em></h3>
-    <p>Experiencia laboral, software, proyectos académicos y sitios para clientes.</p>
-    <span class="btn btn-primary">Ver archivo →</span>
+  <a href="#todos" class="card project more" data-cursor="${T.cursorAll}">
+    <span class="eyebrow">${T.moreEyebrow}</span>
+    <h3>${T.moreTitle(PROJECTS.length)}</h3>
+    <p>${T.moreText}</p>
+    <span class="btn btn-primary">${T.moreBtn}</span>
   </a>`;
 $('#hTotal').textContent = pad(featured.length);
 
@@ -142,7 +166,7 @@ const grid = { cat: 'all', expanded: false };
 function renderFilters() {
   $('#filters').innerHTML = CATEGORIES.map((c) => {
     const n = c.id === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.cats.includes(c.id)).length;
-    return `<button type="button" data-cat="${c.id}" aria-pressed="${grid.cat === c.id}">${esc(c.es)}<span class="n">${n}</span></button>`;
+    return `<button type="button" data-cat="${c.id}" aria-pressed="${grid.cat === c.id}">${esc(tr(c))}<span class="n">${n}</span></button>`;
   }).join('');
 }
 function renderGrid() {
@@ -151,7 +175,7 @@ function renderGrid() {
   $('#allGrid').innerHTML = (capped ? list.slice(0, GRID_PREVIEW) : list).map((p, i) => projectCard(p, i, { num: false })).join('');
   const more = $('#moreProjects');
   more.hidden = grid.cat !== 'all';
-  more.textContent = grid.expanded ? 'Mostrar menos' : `Ver los ${list.length} proyectos`;
+  more.textContent = grid.expanded ? T.less : T.allProjects(list.length);
   more.setAttribute('aria-expanded', String(grid.expanded));
   $$('#filters button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === grid.cat)));
 }
@@ -171,7 +195,7 @@ const used = (names) => {
 };
 $('#rings').innerHTML = SKILLS.map((h, i) => {
   const u = used(h.match);
-  const detail = [u.projects && `${u.projects} ${u.projects === 1 ? 'proyecto' : 'proyectos'}`, u.jobs && `${u.jobs} ${u.jobs === 1 ? 'empleo' : 'empleos'}`].filter(Boolean).join(' · ');
+  const detail = T.used(u.projects, u.jobs);
   return `
   <div class="card ring-card tilt reveal" style="--d:${i * 0.08}s">
     <div class="ring" data-p="100" data-n="${u.total}" aria-hidden="true">
@@ -189,7 +213,7 @@ function renderCerts() {
   const list = certsExpanded ? CERTIFICATIONS : CERTIFICATIONS.slice(0, CERT_PREVIEW);
   $('#certs').innerHTML = list.map((c, i) => `<div class="card cert${i < CERT_PREVIEW ? ' reveal in' : ''}"><div class="icon-box">${icoCert}</div><div><h4>${esc(c.name)}</h4><small>${esc(c.issuer)} · ${c.year}</small></div></div>`).join('');
   const b = $('#moreCerts');
-  b.textContent = certsExpanded ? 'Mostrar menos' : `Ver las ${CERTIFICATIONS.length} certificaciones`;
+  b.textContent = certsExpanded ? T.less : T.allCerts(CERTIFICATIONS.length);
   b.setAttribute('aria-expanded', String(certsExpanded));
 }
 renderCerts();
@@ -208,9 +232,11 @@ $$('.split').forEach((el, li) => {
    ========================================================= */
 (function () {
   const L = $('#loader'), log = $('#ldLog'), bar = $('#ldBar'), pct = $('#ldPct');
-  const lines = ['<b>$</b> dotnet run --project Portafolio', '<b>✓</b> conectando API', '<b>✓</b> cargando proyectos', '<b>✓</b> verificando huella sha256', '<b>→</b> listo.'];
+  const lines = T.loader;
   const finish = () => { L.classList.add('done'); document.body.classList.add('loaded'); };
-  if (reduce) { finish(); return; }
+  let skip = false;
+  try { skip = sessionStorage.getItem('skipLoader') === '1'; sessionStorage.removeItem('skipLoader'); } catch (e) { /* sin almacenamiento */ }
+  if (reduce || skip) { finish(); return; }
   const dur = 1400, t0 = performance.now();
   (function step(now) {
     const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
@@ -321,7 +347,7 @@ addEventListener('load', () => movePill($('.nav-links a.active')));
 toTop.onclick = () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 const setMenu = (open) => {
   $('#navLinks').classList.toggle('open', open); $('#menuBtn').classList.toggle('x', open);
-  $('#menuBtn').setAttribute('aria-expanded', String(open)); $('#menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  $('#menuBtn').setAttribute('aria-expanded', String(open)); $('#menuBtn').setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
 };
 $('#menuBtn').onclick = () => setMenu(!$('#navLinks').classList.contains('open'));
 links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
@@ -456,8 +482,18 @@ addEventListener('resize', () => moveXp($('#xpTabs .on'))); addEventListener('lo
    TERMINAL INTERACTIVA
    ========================================================= */
 const tBody = $('#termBody'), tInput = $('#termInput');
+const EN = LANG === 'en';
 const CMDS = {
-  help: () => `Comandos disponibles:
+  help: () => EN ? `Available commands:
+  <b>about</b>              who I am
+  <b>stack</b>              technologies I use
+  <b>experience</b>         career
+  <b>projects</b>           go to my projects
+  <b>fingerprint</b> [text] SHA-256 of a text
+  <b>contact</b>            how to reach me
+  <b>cv</b>                 download my résumé
+  <b>theme</b>              change accent color
+  <b>clear</b>              clear the terminal` : `Comandos disponibles:
   <b>sobremi</b>         quién soy
   <b>stack</b>           tecnologías que uso
   <b>experiencia</b>     trayectoria
@@ -467,36 +503,43 @@ const CMDS = {
   <b>cv</b>              descargar mi CV
   <b>tema</b>            cambiar color de acento
   <b>clear</b>           limpiar la terminal`,
-  whoami: () => `<span class="ok">Sahory Cano</span> — Backend &amp; Full Stack Developer
+  whoami: () => EN ? `<span class="ok">Sahory Cano</span> — Backend &amp; Full Stack Developer
+Computer Systems Engineer · Tegucigalpa, Honduras.
+Type <b>help</b> to see what else I can tell you.` : `<span class="ok">Sahory Cano</span> — Backend &amp; Full Stack Developer
 Ingeniera en Sistemas Computacionales · Tegucigalpa, Honduras.
 Escribe <b>help</b> para ver qué más puedo contarte.`,
-  sobremi: () => `Egresada de Ingeniería en Sistemas (UNITEC).
+  sobremi: () => EN ? `Computer Systems Engineering graduate (UNITEC).
+Backend, REST APIs, SQL and full-stack development, with
+AI, automation, blockchain and data projects.
+English C1 · I reply in Spanish or English.` : `Egresada de Ingeniería en Sistemas (UNITEC).
 Backend, API REST, SQL y desarrollo full stack, con
 proyectos de IA, automatización, blockchain y datos.
 Inglés C1 · respondo en español o en inglés.`,
-  stack: () => `backend   → C#, .NET, ASP.NET Core, API REST, Swagger
-datos     → SQL Server, PostgreSQL, EF Core, MySQL, MongoDB, Power BI
+  stack: () => `backend   → C#, .NET, ASP.NET Core, ${EN ? 'REST APIs' : 'API REST'}, Swagger
+${EN ? 'data    ' : 'datos   '}  → SQL Server, PostgreSQL, EF Core, MySQL, MongoDB, Power BI
 frontend  → React, JavaScript, HTML5, CSS3, Bootstrap
-ia        → Ollama, Python, PyTorch, Vision Transformer
-otros     → Git, xUnit, Solidity, Hardhat, Docker (básico)`,
-  experiencia: () => EXPERIENCE.map((x) => `${es(x.period).padEnd(22)} ${esc(es(x.role))} · ${esc(es(x.org))}`).join('\n'),
-  proyectos: () => { setTimeout(() => scrollTo({ top: hSec.offsetTop, behavior: reduce ? 'auto' : 'smooth' }), 400); return 'Abriendo proyectos… <span class="ok">✓</span>'; },
+${EN ? 'ai      ' : 'ia      '}  → Ollama, Python, PyTorch, Vision Transformer
+${EN ? 'other   ' : 'otros   '}  → Git, xUnit, Solidity, Hardhat, Docker ${EN ? '(basic)' : '(básico)'}`,
+  experiencia: () => EXPERIENCE.map((x) => `${tr(x.period).padEnd(22)} ${esc(tr(x.role))} · ${esc(tr(x.org))}`).join('\n'),
+  proyectos: () => { setTimeout(() => scrollTo({ top: hSec.offsetTop, behavior: reduce ? 'auto' : 'smooth' }), 400); return `${EN ? 'Opening projects' : 'Abriendo proyectos'}… <span class="ok">✓</span>`; },
   huella: (arg) => {
     const text = arg || 'Sahory Cano';
     const h = sha256(text);
     return `sha256("${esc(text)}")
 <span class="ok">${h.match(/.{1,16}/g).join(' ')}</span>
-Cambia una sola letra y cambiará cerca de la mitad de los 256 bits.`;
+${EN ? 'Change a single letter and about half of the 256 bits will flip.' : 'Cambia una sola letra y cambiará cerca de la mitad de los 256 bits.'}`;
   },
   contacto: () => `email     → ${LINKS.email}
-teléfono  → ${LINKS.phone}
+${EN ? 'phone   ' : 'teléfono'}  → ${LINKS.phone}
 linkedin  → linkedin.com/in/sahory-skarleth-cano-herrera-593a302b0
 github    → github.com/SahoryHerrera`,
-  cv: () => { setTimeout(() => { const a = document.createElement('a'); a.href = LINKS.cv; a.download = ''; a.click(); }, 300); return 'Descargando CV… <span class="ok">✓</span>'; },
-  tema: () => { const n = document.documentElement.dataset.accent === 'rosa' ? 'cian' : 'rosa'; setAccent(n); return `Acento cambiado a <b>${n}</b> <span class="ok">✓</span>`; },
-  sudo: () => 'Permiso denegado. Pero puedes escribirme 😉',
-  fecha: () => new Date().toLocaleString('es-HN', { timeZone: 'America/Tegucigalpa' }),
+  cv: () => { setTimeout(() => { const a = document.createElement('a'); a.href = LINKS.cv; a.download = ''; a.click(); }, 300); return `${EN ? 'Downloading résumé' : 'Descargando CV'}… <span class="ok">✓</span>`; },
+  tema: () => { const n = document.documentElement.dataset.accent === 'rosa' ? 'cian' : 'rosa'; setAccent(n); return `${EN ? 'Accent changed to' : 'Acento cambiado a'} <b>${EN ? (n === 'rosa' ? 'pink' : 'cyan') : n}</b> <span class="ok">✓</span>`; },
+  sudo: () => EN ? 'Permission denied. But you can email me 😉' : 'Permiso denegado. Pero puedes escribirme 😉',
+  fecha: () => new Date().toLocaleString(T.locale, { timeZone: 'America/Tegucigalpa' }),
 };
+/* Alias en inglés (funcionan en ambos idiomas). */
+Object.assign(CMDS, { about: CMDS.sobremi, experience: CMDS.experiencia, projects: CMDS.proyectos, fingerprint: CMDS.huella, contact: CMDS.contacto, theme: CMDS.tema, date: CMDS.fecha });
 function tPrint(html, cls = 'out') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; tBody.appendChild(d); tBody.scrollTop = tBody.scrollHeight; }
 function tRun(raw) {
   const [cmd, ...rest] = raw.trim().split(/\s+/);
@@ -504,7 +547,7 @@ function tRun(raw) {
   tPrint(`<span class="p">❯</span> ${esc(raw)}`, 'cmd');
   if (!c) return;
   if (c === 'clear') { tBody.innerHTML = ''; return; }
-  tPrint(CMDS[c] ? CMDS[c](rest.join(' ')) : `comando no encontrado: ${esc(c)}. Prueba con <b>help</b>`);
+  tPrint(CMDS[c] ? CMDS[c](rest.join(' ')) : T.notFound(esc(c)));
 }
 $('#termForm').addEventListener('submit', (e) => { e.preventDefault(); tRun(tInput.value); tInput.value = ''; });
 $('#terminal').addEventListener('click', (e) => { if (!e.target.closest('button')) tInput.focus({ preventScroll: true }); });
@@ -517,7 +560,7 @@ function typeCmd(cmd) {
 let introDone = false;
 function termIntro() {
   if (introDone) return; introDone = true;
-  tPrint('Último inicio de sesión: ' + new Date().toLocaleDateString('es') + ' en Tegucigalpa');
+  tPrint(T.lastLogin(new Date().toLocaleDateString(T.locale)));
   setTimeout(() => typeCmd('whoami'), 700);
 }
 
@@ -525,8 +568,8 @@ function termIntro() {
    CONTACTO
    ========================================================= */
 $('#copyEmail').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#emailTxt').textContent); toast('Email copiado al portapapeles ✓'); }
-  catch (e) { toast('No se pudo copiar, selecciónalo manualmente'); }
+  try { await navigator.clipboard.writeText($('#emailTxt').textContent); toast(T.copied); }
+  catch (e) { toast(T.copyFail); }
 };
 // Sin servidor: se prepara el correo en la aplicación de correo del visitante.
 $('#contactForm').addEventListener('submit', (e) => {
@@ -538,11 +581,11 @@ $('#contactForm').addEventListener('submit', (e) => {
   const url = `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   e.target.dataset.mailto = url; // permite verificar el enlace en las pruebas
   location.href = url;
-  toast('Se abrió tu aplicación de correo con el mensaje listo ✓');
+  toast(T.mailOpened);
   setTimeout(() => btn.classList.remove('sending'), 1600);
 });
 function clock() {
-  $('#clock').textContent = new Date().toLocaleTimeString('es-HN', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Tegucigalpa' }) + ' (GMT−6)';
+  $('#clock').textContent = new Date().toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit', timeZone: 'America/Tegucigalpa' }) + ' (GMT−6)';
 }
 clock(); setInterval(clock, 30000);
 
