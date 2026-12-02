@@ -507,5 +507,11 @@ html[lang="en"] [data-lang="es"],
 html:not([lang="en"]) [data-lang="en"] { display: none !important; }
 
 .cs-hero .lead { margin-top: 22px; }
-.hero-meta .who { display: flex; align-items: center; gap: 12px; }
+.hero-meta .who { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+.hero-meta .who dt { display: contents; }
+.hero-meta .who .avatar { grid-row: 1 / 3; }
+.hero-meta .who dd { grid-column: 2; }
 .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: var(--bg-2); }
+
+:root[data-theme="light"] .skill .n, :root[data-theme="light"] .filter:not([aria-pressed="true"]) .n { color: #0a5246; opacity: 1; }
+.filter[aria-pressed="true"] .n { opacity: .8; }

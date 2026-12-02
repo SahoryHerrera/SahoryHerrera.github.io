@@ -1,0 +1,97 @@
+// Pruebas de interacción en Chrome real. Requiere: npm install && npm run serve (en otra terminal).
+
+const puppeteer = require('puppeteer-core');
+const CHROME = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome');
+const B = process.env.BASE_URL || 'http://localhost:5280';
+let fails = 0;
+const ok = (name, cond, extra = '') => { console.log(`${cond ? '✓' : '✗'} ${name}${extra ? ' — ' + extra : ''}`); if (!cond) fails++; };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
+  const page = await browser.newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.evaluateOnNewDocument(() => { localStorage.clear(); });
+  await page.goto(B + '/?lang=es', { waitUntil: 'networkidle0' });
+  const count = () => page.$$eval('#projectGrid .card', (c) => c.length);
+  const status = () => page.$eval('#explorerStatus', (e) => e.textContent);
+  const total = await count();
+  ok('renders all projects', total === 30, `${total}`);
+
+  await page.keyboard.press('/');
+  ok('"/" focuses search', await page.evaluate(() => document.activeElement.id === 'search'));
+  await page.keyboard.type('mongodb'); await wait(300);
+  ok('search filters (mongodb)', (await count()) === 2, await status());
+  ok('URL keeps ?q', page.url().includes('q=mongodb'));
+  await page.click('#clearFilters'); await wait(100);
+  ok('clear filters', (await count()) === total);
+
+  await page.click('[data-cat="blockchain"]'); await wait(100);
+  ok('category filter (blockchain)', (await count()) === 3, await status());
+  ok('filter aria-pressed', await page.$eval('[data-cat="blockchain"]', (b) => b.getAttribute('aria-pressed') === 'true'));
+  await page.click('[data-cat="all"]');
+
+  await page.click('[data-skill="PostgreSQL"]'); await wait(200);
+  ok('skill chip filters explorer', (await page.$eval('#search', (e) => e.value)) === 'PostgreSQL' && (await count()) === 1);
+  await page.click('#clearFilters');
+
+  // Modal por teclado
+  await page.focus('[data-open="docintegrity"]'); await page.keyboard.press('Enter'); await wait(400);
+  ok('Enter opens modal', await page.$eval('#projectModal', (d) => d.open));
+  ok('focus moves to close button', await page.evaluate(() => document.activeElement.classList.contains('modal-close')));
+  ok('deep link hash set', page.url().endsWith('#p/docintegrity'));
+  const src1 = await page.$eval('#modalContent .stage img', (i) => i.getAttribute('src'));
+  await page.keyboard.press('ArrowRight'); await wait(100);
+  const src2 = await page.$eval('#modalContent .stage img', (i) => i.getAttribute('src'));
+  ok('ArrowRight changes gallery image', src1 !== src2, `${src1} → ${src2}`);
+  await page.keyboard.press('Escape'); await wait(300);
+  ok('Escape closes modal', !(await page.$eval('#projectModal', (d) => d.open)));
+  ok('focus returns to card', await page.evaluate(() => document.activeElement.dataset.open === 'docintegrity'));
+  ok('hash cleared on close', !page.url().includes('#p/'));
+
+  // Idioma
+  await page.click('#langToggle'); await wait(200);
+  ok('lang toggle → en', await page.evaluate(() => document.documentElement.lang === 'en'));
+  ok('hero translated', (await page.$eval('[data-i18n="hero.title1"]', (e) => e.textContent)) === 'I build software');
+  ok('cards translated', (await page.$eval('#explorerStatus', (e) => e.textContent)).includes('projects'));
+  ok('timeline translated', (await page.$eval('#timeline', (e) => e.textContent)).includes('.NET Development Intern'));
+  ok('lang persisted', await page.evaluate(() => localStorage.getItem('lang') === 'en'));
+
+  // Tema
+  const before = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.click('#themeToggle');
+  const after = await page.evaluate(() => document.documentElement.dataset.theme);
+  ok('theme toggles', before !== after, `${before} → ${after}`);
+
+  // Laboratorio
+  await page.click('#labInput', { clickCount: 3 }); await page.keyboard.type('Sahory Cana'); await wait(200);
+  const diff = await page.$eval('#labDiff', (e) => e.textContent);
+  ok('lab shows bit distance', /\d+ of 256 bits changed/.test(diff), diff);
+  const hash = await page.$eval('#labHash', (e) => e.textContent.replace(/\s/g, ''));
+  const expected = require('crypto').createHash('sha256').update(await page.$eval('#labInput', (e) => e.value)).digest('hex');
+  ok('lab hash correct', hash === expected);
+
+  // Enlaces profundos
+  await page.goto(B + '/?cat=ai', { waitUntil: 'networkidle0' });
+  ok('?cat=ai deep link', (await count()) === 4, await status());
+  await page.goto(B + '/#p/wonderstay', { waitUntil: 'networkidle0' }); await wait(300);
+  ok('#p/<id> opens project', await page.$eval('#projectModal', (d) => d.open && d.textContent.includes('WonderStay')));
+  await page.goto(B + '/portfolio.html', { waitUntil: 'networkidle0' });
+  ok('legacy portfolio.html redirects', page.url().endsWith('/index.html#work') || page.url().endsWith('/#work'), page.url());
+  const pageHash = await page.$eval('#pageHash', (e) => e.textContent);
+  ok('footer page fingerprint', /^[0-9a-f]{16}…$/.test(pageHash), pageHash);
+
+  // Móvil
+  await page.setViewport({ width: 375, height: 760 });
+  await page.goto(B + '/', { waitUntil: 'networkidle0' });
+  await page.click('#menuToggle'); await wait(300);
+  ok('mobile menu opens', await page.$eval('#nav', (n) => n.classList.contains('open') && getComputedStyle(n).visibility === 'visible'));
+  await page.keyboard.press('Escape'); await wait(300);
+  ok('Escape closes mobile menu', !(await page.$eval('#nav', (n) => n.classList.contains('open'))));
+  ok('no horizontal overflow on mobile', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+  ok('no JS errors', errors.length === 0, errors.join(' | '));
+  await browser.close();
+  console.log(fails ? `\n${fails} failed` : '\nall passed');
+  process.exit(fails ? 1 : 0);
+})();
