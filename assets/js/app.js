@@ -45,7 +45,8 @@ function initLab() {
 }
 
 /* ───────────── Explorador de proyectos ───────────── */
-const state = { cat: 'all', q: '' };
+const state = { cat: 'all', q: '', expanded: false };
+const PREVIEW = 9;
 const total = PROJECTS.length;
 
 function haystack(p) {
@@ -93,10 +94,18 @@ function renderGrid() {
   const grid = $('#projectGrid');
   if (!grid) return;
   const list = PROJECTS.filter(matches);
-  grid.innerHTML = list.length
-    ? list.map(cardHTML).join('')
-    : `<li class="empty">${esc(t('work.empty'))}</li>`;
   const filtered = state.cat !== 'all' || state.q;
+  // Sin filtros se muestra una selección; con filtros, todos los resultados.
+  const visible = filtered || state.expanded ? list : list.slice(0, PREVIEW);
+  grid.innerHTML = list.length
+    ? visible.map(cardHTML).join('')
+    : `<li class="empty">${esc(t('work.empty'))}</li>`;
+  const more = $('#moreProjects');
+  if (more) {
+    more.hidden = filtered || list.length <= PREVIEW;
+    more.setAttribute('aria-expanded', String(Boolean(state.expanded)));
+    more.textContent = state.expanded ? t('work.less') : t('work.more', list.length);
+  }
   $('#explorerStatus').innerHTML = `<span>${esc(t('work.count', list.length, total))}</span>` +
     (filtered ? `<button type="button" id="clearFilters">${esc(t('work.clear'))}</button>` : '');
   $$('#filters .filter').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
@@ -135,6 +144,12 @@ function initExplorer() {
   });
   let timer;
   search?.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => setFilter({ q: search.value }), 120); });
+  $('#moreProjects')?.addEventListener('click', (e) => {
+    state.expanded = !state.expanded;
+    renderGrid();
+    if (!state.expanded) $('#work')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    e.currentTarget.focus();
+  });
   $('#explorerStatus')?.addEventListener('click', (e) => { if (e.target.id === 'clearFilters') setFilter({ cat: 'all', q: '' }); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-open]');
@@ -343,6 +358,8 @@ function initStack() {
 
 /* ───────────── Formación ───────────── */
 let certIssuer = 'all';
+let certsExpanded = false;
+const CERT_PREVIEW = 8;
 function renderEducation() {
   const deg = $('#degrees');
   if (deg) {
@@ -358,13 +375,22 @@ function renderEducation() {
   }
   const list = $('#certList');
   if (list) {
-    list.innerHTML = CERTIFICATIONS.filter((c) => certIssuer === 'all' || c.issuer === certIssuer)
+    const certs = CERTIFICATIONS.filter((c) => certIssuer === 'all' || c.issuer === certIssuer);
+    const capped = certIssuer === 'all' && !certsExpanded && certs.length > CERT_PREVIEW;
+    const more = $('#moreCerts');
+    if (more) {
+      more.hidden = certIssuer !== 'all' || certs.length <= CERT_PREVIEW;
+      more.setAttribute('aria-expanded', String(certsExpanded));
+      more.textContent = certsExpanded ? t('work.less') : t('edu.more', certs.length);
+    }
+    list.innerHTML = (capped ? certs.slice(0, CERT_PREVIEW) : certs)
       .map((c) => `<li><span>${esc(c.name)}</span><span class="issuer">${esc(c.issuer)}</span><span class="yr">${c.year}</span></li>`).join('');
   }
 }
 
 function initEducation() {
   renderEducation();
+  $('#moreCerts')?.addEventListener('click', (e) => { certsExpanded = !certsExpanded; renderEducation(); e.currentTarget.focus(); });
   $('#certTabs')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-issuer]');
     if (!b) return;
