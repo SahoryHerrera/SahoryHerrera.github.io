@@ -1,50 +1,61 @@
-<!doctype html>
-<html lang="es" data-theme="dark">
+<!DOCTYPE html>
+<html lang="es" data-accent="rosa">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — Huella no encontrada · Sahory Cano</title>
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#130f17">
-  <!-- GitHub Pages sirve este archivo en cualquier ruta: las URL deben ser absolutas. -->
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <script>
-    (function () {
-      var d = document.documentElement, t = null, l = null;
-      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
-      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      if (!l) l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
-      d.dataset.theme = t; d.lang = l;
-    })();
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Huella no encontrada · Sahory Cano</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b16">
+<!-- GitHub Pages sirve este archivo en cualquier ruta: las URL deben ser absolutas. -->
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var d = document.documentElement, l = null, a = null;
+    try { l = localStorage.getItem('lang'); a = localStorage.getItem('accent'); } catch (e) {}
+    if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+    d.lang = l;
+    if (a === 'cian') d.dataset.accent = 'cian';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/portfolio.css">
+<link rel="stylesheet" href="/assets/css/case.css">
+<style>
+  .nf { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 60px 16px; }
+  .nf-glyph { width: min(220px, 56vw); margin: 0 auto 1.6rem; color: var(--accent); filter: drop-shadow(0 0 30px rgba(var(--accent-rgb), .5)); }
+  .nf-glyph .glyph-path { stroke: currentColor; stroke-width: 2.2; }
+  .nf-glyph .glyph-core { fill: currentColor; }
+  .nf-code { font-family: var(--display); font-weight: 700; font-size: clamp(4rem, 14vw, 8rem); line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(var(--accent-rgb), .95); }
+  .nf h1 { font-family: var(--display); font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 600; letter-spacing: -.03em; margin: 1rem 0 .6rem; }
+  .nf p { color: var(--muted); max-width: 460px; margin: 0 auto; }
+  .nf .hash { font-family: var(--mono); font-size: .78rem; margin-top: 1rem; overflow-wrap: anywhere; }
+  .nf .hero-cta { justify-content: center; margin-top: 2rem; }
+</style>
 </head>
 <body>
-  <main class="wrap notfound">
-    <div>
-      <div class="lab-glyph" id="glyph404" aria-hidden="true"></div>
-      <p class="kicker mono">404</p>
-      <h1 class="h2" data-lang="es">Esta huella no <em>coincide</em>.</h1>
-      <h1 class="h2" data-lang="en">This fingerprint doesn’t <em>match</em>.</h1>
-      <p class="section-lead" data-lang="es" style="margin-inline:auto">La página que buscas no existe o cambió de lugar.</p>
-      <p class="section-lead" data-lang="en" style="margin-inline:auto">The page you are looking for doesn’t exist or has moved.</p>
-      <p class="mono" id="path404" style="margin-top:16px;color:var(--muted);overflow-wrap:anywhere"></p>
-      <div class="hero-cta" style="justify-content:center">
-        <a class="btn btn-primary" href="/"><span data-lang="es">Volver al inicio</span><span data-lang="en">Back home</span></a>
-        <a class="btn btn-ghost" href="/#work"><span data-lang="es">Ver proyectos</span><span data-lang="en">View projects</span></a>
-      </div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="noise" aria-hidden="true"></div>
+<main class="nf">
+  <div>
+    <div class="nf-glyph" id="glyph404" aria-hidden="true"></div>
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1><span data-lang="es">Esta huella no <em>coincide</em>.</span><span data-lang="en">This fingerprint doesn’t <em>match</em>.</span></h1>
+    <p><span data-lang="es">La página que buscas no existe o cambió de lugar.</span><span data-lang="en">The page you are looking for doesn’t exist or has moved.</span></p>
+    <p class="hash" id="path404"></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/"><span data-lang="es">Volver al inicio</span><span data-lang="en">Back home</span></a>
+      <a class="btn btn-ghost" href="/#proyectos"><span data-lang="es">Ver proyectos</span><span data-lang="en">View projects</span></a>
     </div>
-  </main>
-  <script type="module">
-    import { sha256Bytes, glyphSVG, toHex } from '/assets/js/fingerprint.js';
-    const bytes = sha256Bytes(location.pathname);
-    document.getElementById('glyph404').innerHTML = glyphSVG(bytes);
-    document.getElementById('path404').textContent = `sha256("${location.pathname}") = ${toHex(bytes).slice(0, 24)}…`;
-  </script>
+  </div>
+</main>
+<script type="module">
+  import { sha256Bytes, glyphSVG, toHex } from '/assets/js/fingerprint.js';
+  const bytes = sha256Bytes(location.pathname);
+  document.getElementById('glyph404').innerHTML = glyphSVG(bytes);
+  document.getElementById('path404').textContent = `sha256("${location.pathname}") = ${toHex(bytes).slice(0, 24)}…`;
+  if (document.documentElement.lang === 'en') document.title = '404 — Fingerprint not found · Sahory Cano';
+</script>
 </body>
 </html>
