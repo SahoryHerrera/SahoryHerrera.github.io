@@ -9,9 +9,6 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-// i18n.js lee document.documentElement al importarse.
-globalThis.document = { documentElement: { lang: 'es' } };
-const { STRINGS } = await import('../assets/js/i18n.js');
 const { PROJECTS, CATEGORIES, CERTIFICATIONS, SKILLS, EXPERIENCE } = await import('../assets/js/data.js');
 const { sha256, glyphSVG, sha256Bytes, bitDistance } = await import('../assets/js/fingerprint.js');
 
@@ -67,16 +64,10 @@ for (const file of htmlFiles) {
   check(`${rel}: <title>`, /<title>[^<]+<\/title>/.test(html));
 }
 
-/* 2. Traducciones */
-const esKeys = Object.keys(STRINGS.es).sort();
-const enKeys = Object.keys(STRINGS.en).sort();
-check('i18n: mismas claves en es y en', JSON.stringify(esKeys) === JSON.stringify(enKeys),
-  `solo es: ${esKeys.filter((k) => !enKeys.includes(k))} · solo en: ${enKeys.filter((k) => !esKeys.includes(k))}`);
+/* 2. Traducciones: páginas con bloques paralelos es/en */
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
-  for (const [, key] of html.matchAll(/data-i18n(?:-html|-alt)?="([^"]+)"/g)) {
-    check(`${relative(ROOT, file)}: clave i18n "${key}"`, key in STRINGS.es);
-  }
+  check(`${relative(ROOT, file)}: sin claves data-i18n antiguas`, !/data-i18n(?:-html|-alt)?=/.test(html));
 }
 
 /* 3. Datos */

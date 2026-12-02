@@ -19,7 +19,7 @@ Portafolio de **Sahory Skarleth Cano Herrera**, ingeniera en sistemas y desarrol
 | **Formación** | UNITEC, Instituto San Francisco de Asís, idiomas y 21 certificaciones. |
 | **Contacto** | El formulario prepara un correo en la aplicación del visitante (el sitio no tiene servidor). Hora local de Tegucigalpa. |
 | **Bilingüe** | Español e inglés con el botón ES/EN (o `?lang=en`). La elección se recuerda y se comparte con el caso de estudio. |
-| **Caso de estudio** | [`projects/docintegrity.html`](projects/docintegrity.html): arquitectura, flujo, IA verificable, seguridad, API y capturas. |
+| **Caso de estudio** | [`projects/docintegrity.html`](projects/docintegrity.html), con el mismo estilo de la plantilla: arquitectura, flujo, IA verificable, seguridad, API y capturas. |
 
 ## Tecnología
 
@@ -32,12 +32,12 @@ projects/docintegrity.html Caso de estudio
 about|portfolio|resume|contact.html  Redirecciones de las URL antiguas
 assets/
   css/portfolio.css        Estilos de la portada (cambia colores en :root)
-  css/styles.css           Estilos del caso de estudio y la página 404
+  css/case.css             Caso de estudio y 404, con las variables de la plantilla
   js/portfolio.js          Comportamiento de la portada
   js/portfolio-i18n.js     Inglés de la portada (el español está en index.html)
   js/data.js               Proyectos, experiencia y certificaciones (fuente única)
   js/fingerprint.js        SHA-256 síncrono + huellas SVG
-  js/i18n.js, chrome.js, case.js  Caso de estudio (bilingüe)
+  js/case.js               Caso de estudio: idioma, acento, índice y galería
   img/work/                Capturas de sitios (WebP, tamaño completo y -sm)
   img/docintegrity/        Capturas reales de DocIntegrity con datos de demostración
   docs/                    CV en PDF
@@ -58,7 +58,7 @@ Sin Node, cualquier servidor estático sirve: `python -m http.server`.
 | Comando | Qué valida |
 | --- | --- |
 | `npm test` | Sin dependencias. Enlaces e imágenes locales, anclas, `alt`, `rel=noopener`, paridad de traducciones, integridad de los datos, cifras de la portada y vectores de SHA-256. También corre en GitHub Actions. |
-| `npm run test:e2e` | 41 comprobaciones en Chrome: pantalla de carga, nombre y foto, pestañas de experiencia con teclado, proyectos, filtros, certificaciones, terminal (`huella` calcula el SHA-256 correcto), acento, formulario, redirecciones, menú móvil y desbordamiento en móvil. |
+| `npm run test:e2e` | 50 comprobaciones en Chrome: pantalla de carga, nombre y foto, pestañas de experiencia con teclado, proyectos, filtros, certificaciones, terminal (`huella` calcula el SHA-256 correcto), acento, formulario, redirecciones, menú móvil y desbordamiento en móvil. |
 | `npm run test:a11y` | axe-core (WCAG 2 A/AA) en la portada, el caso de estudio y la página 404. |
 
 Las pruebas de navegador necesitan el servidor local en marcha y Chrome instalado (`CHROME_PATH` para otra ruta).

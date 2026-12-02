@@ -98,9 +98,25 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Otras páginas
   await page.goto(B + '/portfolio.html', { waitUntil: 'networkidle0' });
-  ok('legacy portfolio.html redirects', /\/(index\.html)?#work$/.test(page.url()), page.url());
+  ok('legacy portfolio.html redirects to the projects section', /\/(index\.html)?#proyectos$/.test(page.url()), page.url());
+  for (const [old, anchor] of [['about', 'sobre-mi'], ['resume', 'experiencia'], ['contact', 'contacto']]) {
+    await page.goto(`${B}/${old}.html`, { waitUntil: 'networkidle0' });
+    ok(`legacy ${old}.html redirects to an existing section`, page.url().endsWith(`#${anchor}`) && await page.evaluate((a) => !!document.getElementById(a), anchor), page.url());
+  }
   await page.goto(B + '/projects/docintegrity.html', { waitUntil: 'networkidle0' });
   ok('case study loads', (await page.$eval('h1', (h) => h.textContent)).includes('DocIntegrity'));
+  ok('case study uses the template styles', await page.evaluate(() => !!document.querySelector('link[href$="portfolio.css"]') && getComputedStyle(document.querySelector('.cs-title')).fontFamily.includes('Space Grotesk')));
+  ok('case study nav links point to existing homepage sections', await page.$$eval('#navLinks a', (as) => as.every((a) => /#(sobre-mi|experiencia|proyectos|habilidades|contacto)$/.test(a.getAttribute('href')))));
+  await page.click('.shots [data-zoom]'); await wait(300);
+  ok('case study gallery opens the enlarged screenshot', await page.$eval('#lightbox', (d) => d.open) && await page.$eval('#lightboxImg', (i) => i.getAttribute('src').endsWith('.webp')));
+  await page.keyboard.press('Escape'); await wait(200);
+  ok('case study follows the saved language (Spanish)', await page.evaluate(() => document.documentElement.lang === 'es' && getComputedStyle(document.querySelector('.lead[data-lang="en"]')).display === 'none'));
+  await page.evaluate(() => scrollTo(0, 0)); await wait(500);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#langToggle')]);
+  ok('case study switches to English', await page.evaluate(() => document.documentElement.lang === 'en' && localStorage.getItem('lang') === 'en' && document.title.includes('Case study') && getComputedStyle(document.querySelector('.lead[data-lang="es"]')).display === 'none'));
+  await page.click('.accent-toggle [data-set="rosa"]');
+  ok('case study shares the accent setting', await page.evaluate(() => localStorage.getItem('accent') === 'rosa' && document.documentElement.dataset.accent === 'rosa'));
+  await page.evaluate(() => localStorage.setItem('lang', 'es'));
 
   // Móvil
   await page.setViewport({ width: 375, height: 760 });
