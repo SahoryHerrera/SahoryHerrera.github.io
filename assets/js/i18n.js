@@ -1,0 +1,216 @@
+/*
+ * i18n.js — textos de la interfaz en español e inglés.
+ * El HTML trae el español para que la página funcione sin JavaScript.
+ * Claves: data-i18n (texto), data-i18n-html (texto con <em>), data-i18n-alt (atributo alt).
+ */
+
+export const STRINGS = {
+  es: {
+    skip: 'Saltar al contenido',
+    'nav.work': 'Proyectos',
+    'nav.case': 'Caso de estudio',
+    'nav.experience': 'Experiencia',
+    'nav.stack': 'Stack',
+    'nav.education': 'Formación',
+    'nav.contact': 'Contacto',
+    'nav.home': 'Inicio',
+    'hero.eyebrow': 'Backend & Full Stack · C# / .NET · Tegucigalpa, HN',
+    'hero.title1': 'Construyo software',
+    'hero.title2': 'que se puede verificar.',
+    'hero.lead': 'Soy Sahory Cano, ingeniera en sistemas computacionales. Diseño API REST, modelos de datos y aplicaciones full stack con C#, .NET, SQL y React, y los respaldo con pruebas. Mi proyecto más reciente registra documentos en blockchain y usa IA local sin dejar que la IA decida lo que debe decidir la criptografía.',
+    'hero.cta1': 'Ver proyectos',
+    'hero.cta2': 'Descargar CV',
+    'hero.m1k': 'Ahora',
+    'hero.m1v': 'Abierta a roles backend / full stack',
+    'hero.m2k': 'Idiomas',
+    'hero.m2v': 'Español nativo · Inglés C1',
+    'lab.title': 'huella.sha256',
+    'lab.label': 'Escribe algo y observa su huella',
+    'lab.note': 'Cambia una sola letra: cerca de la mitad de los 256 bits cambia. Así detecta DocIntegrity cualquier alteración en un documento.',
+    'lab.diff': (n) => `${n} de 256 bits cambiaron (${Math.round((n / 256) * 100)} %)`,
+    'lab.idle': 'Edita el texto para comparar con la huella anterior',
+    'facts.tests': 'pruebas xUnit en DocIntegrity',
+    'facts.endpoints': 'endpoints REST documentados',
+    'facts.sites': 'sitios web entregados a clientes',
+    'facts.certs': 'certificaciones (Cisco, INSEAD, DeepLearning.AI)',
+    'case.kicker': 'Caso de estudio',
+    'case.lead': 'Proyecto de graduación: una plataforma para demostrar que un documento sigue siendo el que se registró. La criptografía decide la integridad; la IA solo describe y explica.',
+    'case.shotAlt': 'Panel de DocIntegrity con documentos registrados, huellas visuales y transacciones guardadas',
+    'case.shotCap': 'Interfaz real del proyecto ejecutada localmente con datos de demostración.',
+    'case.f1t': 'Huella',
+    'case.f1': 'El backend valida el PDF y calcula su SHA-256.',
+    'case.f2t': 'Evidencia',
+    'case.f2': 'Guarda la huella en PostgreSQL y la registra en un contrato Solidity vía Nethereum.',
+    'case.f3t': 'Análisis',
+    'case.f3': 'Un modelo local (Ollama) clasifica el documento; su salida JSON se valida antes de guardarse.',
+    'case.f4t': 'Verificación',
+    'case.f4': 'Compara huellas, consulta la cadena activa y muestra un veredicto que no depende de la IA.',
+    'case.cta': 'Leer el caso completo',
+    'case.repo': 'Código en GitHub ↗',
+    'work.kicker': 'Proyectos',
+    'work.title': 'Explorador de <em>proyectos</em>',
+    'work.lead': 'Software propio, proyectos académicos y sitios para clientes. Filtra por área o busca una tecnología; cada proyecto tiene su propia huella generada a partir de su nombre.',
+    'work.searchLabel': 'Buscar proyectos',
+    'work.noscript': 'Activa JavaScript para explorar los proyectos.',
+    'work.count': (n, total) => (n === total ? `${total} proyectos` : `${n} de ${total} proyectos`),
+    'work.empty': 'Ningún proyecto coincide. Prueba con otra tecnología.',
+    'work.clear': 'Limpiar filtros',
+    'work.type.case': 'Caso de estudio',
+    'work.type.build': 'Software',
+    'work.type.client': 'Cliente',
+    'work.open': 'Ver detalles',
+    'modal.close': 'Cerrar',
+    'modal.stack': 'Tecnologías',
+    'modal.highlights': 'Aspectos técnicos',
+    'modal.live': 'Visitar sitio ↗',
+    'modal.repo': 'Repositorio ↗',
+    'modal.case': 'Caso de estudio →',
+    'modal.fingerprint': 'Huella SHA-256 del nombre del proyecto',
+    'modal.noimage': 'Proyecto sin capturas públicas. La imagen es su huella generada.',
+    'modal.prev': 'Imagen anterior',
+    'modal.next': 'Imagen siguiente',
+    'exp.kicker': 'Experiencia',
+    'exp.title': 'Dónde he <em>trabajado</em>',
+    'stack.title': 'Herramientas que <em>uso</em>',
+    'stack.lead': 'Sin barras de porcentaje: cada tecnología enlaza con los proyectos donde la apliqué. Haz clic en una para filtrar el explorador.',
+    'stack.used': (n) => (n === 1 ? 'usado en 1 proyecto' : `usado en ${n} proyectos`),
+    'edu.kicker': 'Formación',
+    'edu.title': 'Formación y <em>certificaciones</em>',
+    'edu.langs': 'Idiomas',
+    'edu.es': 'Español — nativo',
+    'edu.en': 'Inglés — avanzado C1 (EF SET 67/100)',
+    'edu.all': 'Todas',
+    'contact.kicker': 'Contacto',
+    'contact.title': '¿Construimos algo <em>confiable</em>?',
+    'contact.lead': 'Busco unirme a un equipo donde pueda aportar en backend, API y datos, y seguir aprendiendo. Respondo en español o en inglés.',
+    'contact.copy': 'Copiar',
+    'contact.copied': 'Correo copiado al portapapeles',
+    'contact.cv': 'CV en PDF ↓',
+    'footer.hash': 'huella de esta página',
+    'footer.built': 'HTML, CSS y JavaScript sin frameworks · Alojado en GitHub Pages',
+    'ui.theme': 'Cambiar tema',
+    'ui.lang': 'Switch to English',
+    'ui.menu': 'Abrir menú',
+    'ui.menuClose': 'Cerrar menú',
+  },
+  en: {
+    skip: 'Skip to content',
+    'nav.work': 'Projects',
+    'nav.case': 'Case study',
+    'nav.experience': 'Experience',
+    'nav.stack': 'Stack',
+    'nav.education': 'Education',
+    'nav.contact': 'Contact',
+    'nav.home': 'Home',
+    'hero.eyebrow': 'Backend & Full Stack · C# / .NET · Tegucigalpa, HN',
+    'hero.title1': 'I build software',
+    'hero.title2': 'you can verify.',
+    'hero.lead': 'I’m Sahory Cano, a computer systems engineer. I design REST APIs, data models and full-stack applications with C#, .NET, SQL and React, and I back them with tests. My latest project records documents on a blockchain and uses local AI without letting the AI decide what cryptography should decide.',
+    'hero.cta1': 'View projects',
+    'hero.cta2': 'Download CV',
+    'hero.m1k': 'Now',
+    'hero.m1v': 'Open to backend / full-stack roles',
+    'hero.m2k': 'Languages',
+    'hero.m2v': 'Native Spanish · English C1',
+    'lab.title': 'fingerprint.sha256',
+    'lab.label': 'Type anything and watch its fingerprint',
+    'lab.note': 'Change a single letter and about half of the 256 bits flip. That is how DocIntegrity detects any change to a document.',
+    'lab.diff': (n) => `${n} of 256 bits changed (${Math.round((n / 256) * 100)}%)`,
+    'lab.idle': 'Edit the text to compare with the previous fingerprint',
+    'facts.tests': 'xUnit tests in DocIntegrity',
+    'facts.endpoints': 'documented REST endpoints',
+    'facts.sites': 'websites delivered to clients',
+    'facts.certs': 'certifications (Cisco, INSEAD, DeepLearning.AI)',
+    'case.kicker': 'Case study',
+    'case.lead': 'Graduation project: a platform that proves a document is still the one that was registered. Cryptography decides integrity; AI only describes and explains.',
+    'case.shotAlt': 'DocIntegrity dashboard with registered documents, visual fingerprints and stored transactions',
+    'case.shotCap': 'The project’s real interface, running locally with demo data.',
+    'case.f1t': 'Fingerprint',
+    'case.f1': 'The backend validates the PDF and computes its SHA-256.',
+    'case.f2t': 'Evidence',
+    'case.f2': 'Stores the fingerprint in PostgreSQL and records it in a Solidity contract via Nethereum.',
+    'case.f3t': 'Analysis',
+    'case.f3': 'A local model (Ollama) classifies the document; its JSON output is validated before it is saved.',
+    'case.f4t': 'Verification',
+    'case.f4': 'Compares fingerprints, queries the active chain and returns a verdict that does not depend on AI.',
+    'case.cta': 'Read the full case study',
+    'case.repo': 'Code on GitHub ↗',
+    'work.kicker': 'Projects',
+    'work.title': 'Project <em>explorer</em>',
+    'work.lead': 'My own software, academic projects and client websites. Filter by area or search for a technology; every project has its own fingerprint generated from its name.',
+    'work.searchLabel': 'Search projects',
+    'work.noscript': 'Enable JavaScript to explore the projects.',
+    'work.count': (n, total) => (n === total ? `${total} projects` : `${n} of ${total} projects`),
+    'work.empty': 'No project matches. Try another technology.',
+    'work.clear': 'Clear filters',
+    'work.type.case': 'Case study',
+    'work.type.build': 'Software',
+    'work.type.client': 'Client',
+    'work.open': 'View details',
+    'modal.close': 'Close',
+    'modal.stack': 'Technologies',
+    'modal.highlights': 'Technical highlights',
+    'modal.live': 'Visit site ↗',
+    'modal.repo': 'Repository ↗',
+    'modal.case': 'Case study →',
+    'modal.fingerprint': 'SHA-256 fingerprint of the project name',
+    'modal.noimage': 'No public screenshots for this project. The image is its generated fingerprint.',
+    'modal.prev': 'Previous image',
+    'modal.next': 'Next image',
+    'exp.kicker': 'Experience',
+    'exp.title': 'Where I’ve <em>worked</em>',
+    'stack.title': 'Tools I <em>use</em>',
+    'stack.lead': 'No percentage bars: each technology links to the projects where I used it. Click one to filter the explorer.',
+    'stack.used': (n) => (n === 1 ? 'used in 1 project' : `used in ${n} projects`),
+    'edu.kicker': 'Education',
+    'edu.title': 'Education & <em>certifications</em>',
+    'edu.langs': 'Languages',
+    'edu.es': 'Spanish — native',
+    'edu.en': 'English — advanced C1 (EF SET 67/100)',
+    'edu.all': 'All',
+    'contact.kicker': 'Contact',
+    'contact.title': 'Shall we build something <em>trustworthy</em>?',
+    'contact.lead': 'I’m looking to join a team where I can contribute to backend, APIs and data while I keep learning. I reply in Spanish or English.',
+    'contact.copy': 'Copy',
+    'contact.copied': 'Email copied to clipboard',
+    'contact.cv': 'PDF résumé ↓',
+    'footer.hash': 'this page’s fingerprint',
+    'footer.built': 'HTML, CSS and JavaScript, no frameworks · Hosted on GitHub Pages',
+    'ui.theme': 'Toggle theme',
+    'ui.lang': 'Cambiar a español',
+    'ui.menu': 'Open menu',
+    'ui.menuClose': 'Close menu',
+  },
+};
+
+let current = document.documentElement.lang === 'en' ? 'en' : 'es';
+const listeners = new Set();
+
+export const lang = () => current;
+
+/** Traduce una clave; si el valor es función, recibe los argumentos. */
+export function t(key, ...args) {
+  const v = STRINGS[current][key] ?? STRINGS.es[key] ?? key;
+  return typeof v === 'function' ? v(...args) : v;
+}
+
+/** Elige el idioma de un campo de datos {es, en} o devuelve el texto tal cual. */
+export const pick = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v[current] ?? v.es : v);
+
+export function applyStatic(root = document) {
+  root.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  root.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  root.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+}
+
+export function setLang(next) {
+  current = next === 'en' ? 'en' : 'es';
+  document.documentElement.lang = current;
+  try { localStorage.setItem('lang', current); } catch { /* almacenamiento no disponible */ }
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) { url.searchParams.set('lang', current); history.replaceState(null, '', url); }
+  applyStatic();
+  listeners.forEach((fn) => fn(current));
+}
+
+export const onLangChange = (fn) => listeners.add(fn);
