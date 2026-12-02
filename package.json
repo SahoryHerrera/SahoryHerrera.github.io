@@ -1,0 +1,16 @@
+{
+  "name": "sahoryherrera.github.io",
+  "private": true,
+  "description": "Portafolio de Sahory Cano — sitio estático sin dependencias de ejecución.",
+  "scripts": {
+    "serve": "http-server . -p 5280 -c-1 -s",
+    "test": "node tests/validate.mjs",
+    "test:e2e": "node tests/e2e.cjs",
+    "test:a11y": "node tests/axe.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "http-server": "14.1.1",
+    "puppeteer-core": "23.11.1"
+  }
+}

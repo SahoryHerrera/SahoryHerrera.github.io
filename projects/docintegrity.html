@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es" data-accent="rosa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocIntegrity — Caso de estudio · Sahory Cano</title>
+<meta name="description" content="Caso de estudio de DocIntegrity (Huella): verificación de integridad documental con SHA-256, ASP.NET Core, PostgreSQL, contratos Solidity e IA local con Ollama.">
+<meta name="theme-color" content="#070b16">
+<link rel="canonical" href="https://sahoryherrera.github.io/projects/docintegrity.html">
+<link rel="alternate" hreflang="es" href="https://sahoryherrera.github.io/projects/docintegrity.html?lang=es">
+<link rel="alternate" hreflang="en" href="https://sahoryherrera.github.io/projects/docintegrity.html?lang=en">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DocIntegrity — Caso de estudio">
+<meta property="og:description" content="SHA-256, blockchain e IA verificable en una plataforma full stack con ASP.NET Core y React.">
+<meta property="og:image" content="https://sahoryherrera.github.io/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<script>
+  /* Idioma y acento antes de pintar (compartidos con la portada). */
+  (function () {
+    var d = document.documentElement, l = null, a = null;
+    d.classList.add('js');
+    try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); a = localStorage.getItem('accent'); } catch (e) {}
+    if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+    d.lang = l;
+    if (a === 'cian') d.dataset.accent = 'cian';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/portfolio.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
+
+<div class="progress" id="progress"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="nav" id="nav" aria-label="Principal">
+  <a href="../index.html" class="logo" aria-label="Sahory Cano">sahory<span>.</span>cano<i class="blink"></i></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#sobre-mi"><span data-lang="es">Sobre mí</span><span data-lang="en">About</span></a></li>
+    <li><a href="../index.html#experiencia"><span data-lang="es">Experiencia</span><span data-lang="en">Experience</span></a></li>
+    <li><a href="../index.html#proyectos" class="active"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a></li>
+    <li><a href="../index.html#habilidades"><span data-lang="es">Habilidades</span><span data-lang="en">Skills</span></a></li>
+    <li><a href="../index.html#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="EN — Switch to English">EN</button>
+    <div class="accent-toggle" title="Color de acento">
+      <button data-set="rosa" class="on" aria-label="Acento rosa"></button>
+      <button data-set="cian" aria-label="Acento cian"></button>
+    </div>
+    <a href="mailto:sahoryherrera2233@gmail.com" class="btn btn-primary"><span data-lang="es">Contáctame</span><span data-lang="en">Contact me</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+  <main id="main">
+    <section class="wrap cs-hero" id="top">
+      <a class="back" href="../index.html#proyectos">← <span data-lang="es">Todos los proyectos</span><span data-lang="en">All projects</span></a>
+      <p class="eyebrow"><b>✦</b> <span data-lang="es">Caso de estudio · Proyecto de graduación UNITEC 2026</span><span data-lang="en">Case study · UNITEC 2026 graduation project</span></p>
+      <h1 class="cs-title">DocIntegrity <em>(Huella)</em></h1>
+      <p class="lead" data-lang="es">Una plataforma para demostrar que un documento sigue siendo exactamente el que se registró. Calcula la huella SHA-256 de cada PDF, la guarda en PostgreSQL y en un contrato inteligente, y usa un modelo de IA local para describir documentos y explicar cambios, sin permitir que la IA decida si un documento es íntegro.</p>
+      <p class="lead" data-lang="en">A platform that proves a document is exactly the one that was registered. It computes the SHA-256 fingerprint of every PDF, stores it in PostgreSQL and in a smart contract, and uses a local AI model to describe documents and explain changes, without ever letting the AI decide whether a document is intact.</p>
+
+      <dl class="cs-meta">
+        <div><dt><span data-lang="es">Tipo</span><span data-lang="en">Type</span></dt><dd><span data-lang="es">Full stack, código abierto</span><span data-lang="en">Full stack, open source</span></dd></div>
+        <div><dt>Backend</dt><dd>ASP.NET Core 10 · C#</dd></div>
+        <div><dt><span data-lang="es">Datos</span><span data-lang="en">Data</span></dt><dd>PostgreSQL · EF Core · Solidity</dd></div>
+        <div><dt><span data-lang="es">Calidad</span><span data-lang="en">Quality</span></dt><dd><span data-lang="es">215 pruebas xUnit</span><span data-lang="en">215 xUnit tests</span></dd></div>
+      </dl>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/SahoryHerrera/DocIntegrity" target="_blank" rel="noopener"><span data-lang="es">Ver el código</span><span data-lang="en">View the code</span> ↗</a>
+        <a class="btn btn-ghost" href="#shots"><span data-lang="es">Ver capturas</span><span data-lang="en">See screenshots</span></a>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <figure class="shot-frame">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">localhost:5173/#/documentos/…</span></div>
+        <img src="../assets/img/docintegrity/detalle.webp" width="1440" height="900" decoding="async"
+             alt="Detalle de un documento en DocIntegrity: huella visual, hash SHA-256, transacción, bloque y estado en la blockchain">
+        <figcaption><span data-lang="es">Detalle de un documento: huella visual de 256 bits, evidencia guardada y estado en la cadena activa. Interfaz real con datos de demostración.</span><span data-lang="en">Document detail: 256-bit visual fingerprint, stored evidence and live on-chain status. Real interface with demo data.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cs-layout section">
+      <nav class="toc" aria-label="Contenido">
+        <a href="#problem"><span data-lang="es">Problema</span><span data-lang="en">Problem</span></a>
+        <a href="#architecture"><span data-lang="es">Arquitectura</span><span data-lang="en">Architecture</span></a>
+        <a href="#flow"><span data-lang="es">Flujo</span><span data-lang="en">Flow</span></a>
+        <a href="#ai"><span data-lang="es">IA verificable</span><span data-lang="en">Verifiable AI</span></a>
+        <a href="#security"><span data-lang="es">Seguridad</span><span data-lang="en">Security</span></a>
+        <a href="#api">API</a>
+        <a href="#quality"><span data-lang="es">Calidad</span><span data-lang="en">Quality</span></a>
+        <a href="#shots"><span data-lang="es">Capturas</span><span data-lang="en">Screenshots</span></a>
+      </nav>
+
+      <article class="prose">
+        <section id="problem">
+          <h2><span data-lang="es">El problema</span><span data-lang="en">The problem</span></h2>
+          <div data-lang="es">
+            <p>Contratos, constancias y facturas circulan como PDF. Cuando alguien recibe uno, no tiene una forma simple de saber si es idéntico al original o si alguien cambió un monto, una fecha o una cláusula. Y si se usa IA para revisarlo, aparece otro riesgo: que el modelo “alucine” y declare íntegro un documento alterado.</p>
+          </div>
+          <div data-lang="en">
+            <p>Contracts, certificates and invoices travel as PDFs. Whoever receives one has no simple way to know whether it is identical to the original or whether someone changed an amount, a date or a clause. And when AI is used to review it, there is a second risk: the model may hallucinate and declare an altered document intact.</p>
+          </div>
+          <p class="callout" data-lang="es"><strong>Principio de diseño:</strong> la criptografía decide; la IA solo describe y explica. Ningún veredicto de integridad depende de la salida de un modelo.</p>
+          <p class="callout" data-lang="en"><strong>Design principle:</strong> cryptography decides; AI only describes and explains. No integrity verdict depends on a model’s output.</p>
+        </section>
+
+        <section id="architecture">
+          <h2><span data-lang="es">Arquitectura</span><span data-lang="en">Architecture</span></h2>
+          <p data-lang="es">Una SPA en React 19 consume una API REST en ASP.NET Core 10 organizada en controladores, middleware y servicios con interfaces inyectadas. La API persiste en PostgreSQL mediante EF Core, consulta un modelo local en Ollama y registra cada huella en un contrato <code>DocumentRegistry</code> desplegado con Hardhat, al que accede con Nethereum.</p>
+          <p data-lang="en">A React 19 SPA consumes an ASP.NET Core 10 REST API organized into controllers, middleware and services behind injected interfaces. The API persists to PostgreSQL through EF Core, queries a local Ollama model and records every fingerprint in a <code>DocumentRegistry</code> contract deployed with Hardhat, accessed through Nethereum.</p>
+
+          <figure class="diagram wide" aria-labelledby="arch-cap">
+            <svg viewBox="0 0 960 430" role="img" aria-labelledby="arch-title">
+              <title id="arch-title">Diagrama de arquitectura de DocIntegrity</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker>
+              </defs>
+
+              <!-- Cliente -->
+              <rect class="box" x="16" y="150" width="190" height="96" rx="12"/>
+              <text x="34" y="182" font-weight="600">React 19 · Vite</text>
+              <text class="t-sm" x="34" y="204">SPA · hash routing</text>
+              <text class="t-sm" x="34" y="222">SHA-256 demo · glyphs</text>
+
+              <rect class="box" x="16" y="300" width="190" height="70" rx="12"/>
+              <text x="34" y="330" font-weight="600">Google Identity</text>
+              <text class="t-sm" x="34" y="352">ID token → /auth/google</text>
+
+              <!-- API -->
+              <rect class="box-accent" x="262" y="24" width="430" height="384" rx="16"/>
+              <text x="284" y="56" font-weight="600">ASP.NET Core 10 API</text>
+              <text class="t-sm" x="284" y="76">C# · DI · ProblemDetails</text>
+
+              <rect class="box" x="284" y="94" width="186" height="74" rx="10"/>
+              <text x="298" y="120" font-weight="600">Middleware</text>
+              <text class="t-sm" x="298" y="140">CSRF · ExceptionHandler</text>
+              <text class="t-sm" x="298" y="156">JWT (cookie HttpOnly)</text>
+
+              <rect class="box" x="484" y="94" width="186" height="74" rx="10"/>
+              <text x="498" y="120" font-weight="600">Controllers</text>
+              <text class="t-sm" x="498" y="140">Auth · Documents</text>
+              <text class="t-sm" x="498" y="156">Comparisons</text>
+
+              <rect class="box" x="284" y="186" width="186" height="92" rx="10"/>
+              <text x="298" y="212" font-weight="600">Integridad</text>
+              <text class="t-sm" x="298" y="232">HashService (SHA-256)</text>
+              <text class="t-sm" x="298" y="248">PdfFileValidator</text>
+              <text class="t-sm" x="298" y="264">PdfTextExtractor (PdfPig)</text>
+
+              <rect class="box" x="484" y="186" width="186" height="92" rx="10"/>
+              <text x="498" y="212" font-weight="600">Comparación</text>
+              <text class="t-sm" x="498" y="232">MyersDiff · TextNormalizer</text>
+              <text class="t-sm" x="498" y="248">ChangeTagger · Sections</text>
+              <text class="t-sm" x="498" y="264">ComparisonGate</text>
+
+              <rect class="box" x="284" y="296" width="186" height="92" rx="10"/>
+              <text x="298" y="322" font-weight="600">IA</text>
+              <text class="t-sm" x="298" y="342">OllamaAiService</text>
+              <text class="t-sm" x="298" y="358">ExplanationPrompt</text>
+              <text class="t-sm" x="298" y="374">ExplanationValidator</text>
+
+              <rect class="box" x="484" y="296" width="186" height="92" rx="10"/>
+              <text x="498" y="322" font-weight="600">Blockchain</text>
+              <text class="t-sm" x="498" y="342">BlockchainService</text>
+              <text class="t-sm" x="498" y="358">BlockchainStatusReader</text>
+              <text class="t-sm" x="498" y="374">Nethereum</text>
+
+              <!-- Externos -->
+              <rect class="box" x="752" y="40" width="192" height="86" rx="12"/>
+              <text x="770" y="72" font-weight="600">PostgreSQL</text>
+              <text class="t-sm" x="770" y="94">EF Core · 5 migraciones</text>
+              <text class="t-sm" x="770" y="110">Users · Documents</text>
+
+              <rect class="box-warm" x="752" y="300" width="192" height="86" rx="12"/>
+              <text x="770" y="332" font-weight="600">DocumentRegistry.sol</text>
+              <text class="t-sm" x="770" y="354">Hardhat · registerDocument</text>
+              <text class="t-sm" x="770" y="370">getDocument · isRegistered</text>
+
+              <rect class="box" x="752" y="170" width="192" height="86" rx="12"/>
+              <text x="770" y="202" font-weight="600">Ollama (local)</text>
+              <text class="t-sm" x="770" y="224">JSON validado</text>
+              <text class="t-sm" x="770" y="240">sin datos a la nube</text>
+
+              <!-- Conexiones -->
+              <path class="wire wire-accent" d="M206 198 H262"/>
+              <text class="t-sm" x="212" y="190">REST</text>
+              <path class="wire wire-dash" d="M206 335 H236 V230 H262"/>
+              <path class="wire" d="M692 83 H752"/>
+              <path class="wire" d="M692 213 H752"/>
+              <path class="wire wire-accent" d="M692 343 H752"/>
+            </svg>
+            <figcaption id="arch-cap" class="shot-cap"><span data-lang="es">Componentes reales del repositorio (carpetas Controllers, Middleware y Services de DocIntegrity.Api).</span><span data-lang="en">Actual components from the repository (DocIntegrity.Api Controllers, Middleware and Services folders).</span></figcaption>
+          </figure>
+        </section>
+
+        <section id="flow">
+          <h2><span data-lang="es">Registro y verificación</span><span data-lang="en">Registration and verification</span></h2>
+          <div data-lang="es">
+            <h3>Registrar</h3>
+            <ul class="points">
+              <li>El archivo se valida por extensión y por la firma <code>%PDF-</code> en su primer kilobyte.</li>
+              <li><code>HashService</code> calcula el SHA-256. Si la huella ya existe en la cadena, se reutiliza la evidencia en lugar de enviar otra transacción.</li>
+              <li>Se llama a <code>registerDocument(bytes32)</code>; el contrato revierte si la huella ya estaba registrada. Se guardan el hash de la transacción y el número de bloque.</li>
+              <li>Ollama clasifica el documento (tipo, título, resumen y metadatos). Si la IA falla, el registro criptográfico sigue siendo válido.</li>
+            </ul>
+            <h3>Verificar</h3>
+            <ul class="points">
+              <li>Se recalcula la huella del archivo recibido y se compara con la registrada.</li>
+              <li>Se consulta la cadena activa en solo lectura (<code>getDocument</code>, sin gas) para confirmar la evidencia y el estado de la transacción guardada: <em>confirmada, no encontrada, fallida o inconsistente</em>.</li>
+            </ul>
+          </div>
+          <div data-lang="en">
+            <h3>Register</h3>
+            <ul class="points">
+              <li>The file is validated by extension and by the <code>%PDF-</code> signature in its first kilobyte.</li>
+              <li><code>HashService</code> computes the SHA-256. If the fingerprint is already on-chain, the existing evidence is reused instead of sending another transaction.</li>
+              <li><code>registerDocument(bytes32)</code> is called; the contract reverts if the fingerprint was already registered. The transaction hash and block number are stored.</li>
+              <li>Ollama classifies the document (type, title, summary and metadata). If the AI fails, the cryptographic record remains valid.</li>
+            </ul>
+            <h3>Verify</h3>
+            <ul class="points">
+              <li>The fingerprint of the uploaded file is recomputed and compared with the stored one.</li>
+              <li>The active chain is queried read-only (<code>getDocument</code>, no gas) to confirm the evidence and the status of the stored transaction: <em>confirmed, not found, failed or mismatched</em>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="ai">
+          <h2><span data-lang="es">IA verificable</span><span data-lang="en">Verifiable AI</span></h2>
+          <div data-lang="es">
+            <p>Para comparar dos versiones de un PDF, el backend extrae el texto, lo normaliza y calcula las diferencias con una implementación propia del algoritmo de <strong>Myers</strong>. El resultado es determinista: las mismas entradas producen siempre los mismos cambios.</p>
+            <p>Solo después, y a petición del usuario, la IA puede explicar esos cambios. Para que esa explicación sea confiable:</p>
+            <ul class="points">
+              <li>El prompt contiene <strong>solo los cambios</strong> detectados (nunca el documento completo) y marca el texto del PDF como datos no confiables, para mitigar <em>prompt injection</em>.</li>
+              <li><code>ExplanationValidator</code> descarta identificadores de cambios inexistentes, recorta longitudes y caracteres de control, y señala cifras o correos que no aparecen en los cambios reales.</li>
+              <li>Detecta afirmaciones que contradicen el resultado (por ejemplo, “no hay cambios” cuando sí los hay).</li>
+              <li>La explicación nunca modifica el veredicto ni la lista de cambios; solo los anota.</li>
+              <li><code>ComparisonGate</code> limita las comparaciones y explicaciones simultáneas para acotar memoria y CPU.</li>
+            </ul>
+          </div>
+          <div data-lang="en">
+            <p>To compare two versions of a PDF, the backend extracts and normalizes the text and computes the differences with its own implementation of the <strong>Myers</strong> algorithm. The result is deterministic: the same inputs always produce the same changes.</p>
+            <p>Only afterwards, and on the user’s request, can the AI explain those changes. To keep that explanation trustworthy:</p>
+            <ul class="points">
+              <li>The prompt contains <strong>only the detected changes</strong> (never the whole document) and marks PDF text as untrusted data to mitigate <em>prompt injection</em>.</li>
+              <li><code>ExplanationValidator</code> drops unknown change IDs, trims lengths and control characters, and flags numbers or emails that do not appear in the actual changes.</li>
+              <li>It detects claims that contradict the result (for example, “there are no changes” when there are).</li>
+              <li>The explanation never alters the verdict or the list of changes; it only annotates them.</li>
+              <li><code>ComparisonGate</code> caps concurrent comparisons and explanations to bound memory and CPU usage.</li>
+            </ul>
+          </div>
+          <figure class="shot-frame wide">
+            <img src="../assets/img/docintegrity/comparar.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Pantalla de comparación de versiones de DocIntegrity">
+            <figcaption><span data-lang="es">Comparación de versiones: dos huellas y un diff determinista; la IA es opcional.</span><span data-lang="en">Version comparison: two fingerprints and a deterministic diff; AI is optional.</span></figcaption>
+          </figure>
+        </section>
+
+        <section id="security">
+          <h2><span data-lang="es">Seguridad</span><span data-lang="en">Security</span></h2>
+          <ul class="points" data-lang="es">
+            <li>Inicio de sesión con Google: el backend valida el ID token y emite un <strong>JWT que viaja solo en una cookie</strong> <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite=Strict</code>; el navegador nunca lo lee.</li>
+            <li><strong>Protección CSRF</strong> propia: las solicitudes que modifican datos deben venir de un origen permitido y llevar la cabecera <code>X-Requested-With</code>, que un formulario de otro sitio no puede añadir.</li>
+            <li><strong>Control de acceso por propietario</strong>: cada consulta se filtra por el usuario autenticado; un documento ajeno responde 404, sin revelar que existe.</li>
+            <li>Manejo centralizado de errores con <code>IExceptionHandler</code>: respuestas consistentes sin filtrar detalles internos.</li>
+            <li>El archivo no se almacena: solo su huella y sus metadatos.</li>
+          </ul>
+          <ul class="points" data-lang="en">
+            <li>Google sign-in: the backend validates the ID token and issues a <strong>JWT that only travels in an</strong> <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code> <strong>cookie</strong>; the browser never reads it.</li>
+            <li>Custom <strong>CSRF protection</strong>: state-changing requests must come from an allowed origin and carry an <code>X-Requested-With</code> header that a cross-site form cannot add.</li>
+            <li><strong>Owner-based access control</strong>: every query is filtered by the authenticated user; another user’s document returns 404 without revealing that it exists.</li>
+            <li>Centralized error handling with <code>IExceptionHandler</code>: consistent responses that do not leak internals.</li>
+            <li>Files are not stored: only their fingerprint and metadata.</li>
+          </ul>
+        </section>
+
+        <section id="api">
+          <h2>API REST</h2>
+          <p data-lang="es">12 endpoints documentados con OpenAPI (ASP.NET Core) y respuestas de error con ProblemDetails.</p>
+          <p data-lang="en">12 endpoints documented with OpenAPI (ASP.NET Core) and ProblemDetails error responses.</p>
+          <div class="table-scroll">
+            <table class="endpoint-table">
+              <thead><tr><th><span data-lang="es">Método</span><span data-lang="en">Method</span></th><th><span data-lang="es">Ruta</span><span data-lang="en">Route</span></th><th><span data-lang="es">Propósito</span><span data-lang="en">Purpose</span></th></tr></thead>
+              <tbody>
+                <tr><td class="verb-post">POST</td><td>/api/auth/google</td><td><span data-lang="es">Valida el ID token de Google y fija la cookie de sesión</span><span data-lang="en">Validates the Google ID token and sets the session cookie</span></td></tr>
+                <tr><td class="verb-get">GET</td><td>/api/auth/me</td><td><span data-lang="es">Usuario y vencimiento de la sesión</span><span data-lang="en">Current user and session expiry</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/auth/logout</td><td><span data-lang="es">Borra la cookie de sesión</span><span data-lang="en">Clears the session cookie</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/documents/register</td><td><span data-lang="es">Registra un PDF: huella, blockchain y análisis con IA</span><span data-lang="en">Registers a PDF: fingerprint, blockchain and AI analysis</span></td></tr>
+                <tr><td class="verb-get">GET</td><td>/api/documents</td><td><span data-lang="es">Lista solo los documentos propios</span><span data-lang="en">Lists only the caller’s documents</span></td></tr>
+                <tr><td class="verb-get">GET</td><td>/api/documents/{id}</td><td><span data-lang="es">Detalle de un documento propio</span><span data-lang="en">Detail of an owned document</span></td></tr>
+                <tr><td class="verb-get">GET</td><td>/api/documents/{id}/blockchain-status</td><td><span data-lang="es">Estado en la cadena activa (lectura, sin gas)</span><span data-lang="en">Status on the active chain (read-only, no gas)</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/documents/{id}/verify</td><td><span data-lang="es">Verifica un archivo frente al registro</span><span data-lang="en">Verifies a file against the record</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/documents/analyze</td><td><span data-lang="es">Analiza un PDF con IA sin guardarlo</span><span data-lang="en">Analyzes a PDF with AI without storing it</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/documents/extract-text</td><td><span data-lang="es">Extrae el texto de un PDF</span><span data-lang="en">Extracts text from a PDF</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/comparisons</td><td><span data-lang="es">Compara dos PDF (huellas y texto)</span><span data-lang="en">Compares two PDFs (fingerprints and text)</span></td></tr>
+                <tr><td class="verb-post">POST</td><td>/api/comparisons/{id}/explanation</td><td><span data-lang="es">Explicación con IA validada; no altera el resultado</span><span data-lang="en">Validated AI explanation; never alters the result</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="quality">
+          <h2><span data-lang="es">Calidad y trazabilidad</span><span data-lang="en">Quality and traceability</span></h2>
+          <ul class="points" data-lang="es">
+            <li><strong>215 pruebas automatizadas</strong> con xUnit (verificadas con <code>dotnet test</code>) sobre el motor de comparación: algoritmo de Myers, normalización de texto, agrupación de cambios, validación de explicaciones de IA, comparación de documentos registrados y la API de comparaciones con PDF de prueba.</li>
+            <li><strong>5 migraciones de EF Core</strong> que documentan la evolución del modelo: creación inicial, campos de blockchain, campos de IA, usuarios y propiedad de documentos.</li>
+            <li>Historial de commits con Conventional Commits por funcionalidad.</li>
+          </ul>
+          <ul class="points" data-lang="en">
+            <li><strong>215 automated xUnit tests</strong> (verified with <code>dotnet test</code>) covering the comparison engine: the Myers algorithm, text normalization, change grouping, AI explanation validation, registered-document comparison and the comparisons API with PDF fixtures.</li>
+            <li><strong>5 EF Core migrations</strong> documenting the model’s evolution: initial schema, blockchain fields, AI fields, users and document ownership.</li>
+            <li>Commit history following Conventional Commits, one feature at a time.</li>
+          </ul>
+        </section>
+
+        <section id="shots">
+          <h2><span data-lang="es">Capturas</span><span data-lang="en">Screenshots</span></h2>
+          <p data-lang="es">Interfaz real ejecutada localmente. Los documentos y el usuario son datos de demostración; no hay información personal.</p>
+          <p data-lang="en">The real interface running locally. Documents and user are demo data; no personal information is shown.</p>
+          <div class="shots">
+            <figure><button type="button" data-zoom="../assets/img/docintegrity/login-dark.webp"><img src="../assets/img/docintegrity/login-dark-sm.webp" width="720" height="450" loading="lazy" alt="Inicio de sesión con demostración de huella SHA-256 en vivo"></button></figure>
+            <figure><button type="button" data-zoom="../assets/img/docintegrity/panel.webp"><img src="../assets/img/docintegrity/panel-sm.webp" width="720" height="450" loading="lazy" alt="Panel principal con documentos y transacciones recientes"></button></figure>
+            <figure><button type="button" data-zoom="../assets/img/docintegrity/documentos.webp"><img src="../assets/img/docintegrity/documentos-sm.webp" width="720" height="450" loading="lazy" alt="Biblioteca de documentos registrados"></button></figure>
+            <figure><button type="button" data-zoom="../assets/img/docintegrity/cadena.webp"><img src="../assets/img/docintegrity/cadena-sm.webp" width="720" height="450" loading="lazy" alt="Vista de blockchain con el contrato y las transacciones"></button></figure>
+            <figure><button type="button" data-zoom="../assets/img/docintegrity/verificar.webp"><img src="../assets/img/docintegrity/verificar-sm.webp" width="720" height="450" loading="lazy" alt="Pantalla para verificar un documento"></button></figure>
+            <figure><button type="button" data-zoom="../assets/img/docintegrity/panel-light.webp"><img src="../assets/img/docintegrity/panel-light-sm.webp" width="720" height="450" loading="lazy" alt="Panel principal en tema claro"></button></figure>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <section class="wrap cs-next">
+      <p class="eyebrow"><b>→</b> <span data-lang="es">Siguiente paso</span><span data-lang="en">Next step</span></p>
+      <h2 class="cs-next-title"><span data-lang="es">¿Hablamos de tu <em>equipo</em>?</span><span data-lang="en">Let’s talk about your <em>team</em></span></h2>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:sahoryherrera2233@gmail.com">sahoryherrera2233@gmail.com</a>
+        <a class="btn btn-ghost" href="../index.html#proyectos"><span data-lang="es">Más proyectos</span><span data-lang="en">More projects</span></a>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <div class="foot-marquee" id="footMarquee" aria-hidden="true"><span>DocIntegrity ✦ Huella ✦</span><span>DocIntegrity ✦ Huella ✦</span></div>
+  <div class="container foot-row">
+    <a href="../index.html" class="logo">sahory<span>.</span>cano</a>
+    <span>© <span class="yr"></span> <b>Sahory Skarleth Cano Herrera</b> · <span data-lang="es">Diseñado y desarrollado con cuidado</span><span data-lang="en">Designed and built with care</span></span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Volver arriba">
+  <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="tbg" cx="26" cy="26" r="23"/><circle class="tfg" cx="26" cy="26" r="23"/></svg>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+</button>
+
+<dialog class="lightbox" id="lightbox" aria-label="Captura ampliada">
+  <form method="dialog"><button class="lb-close" autofocus aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  <img alt="" id="lightboxImg">
+</dialog>
+
+<script type="module" src="../assets/js/case.js"></script>
+</body>
+</html>
